@@ -1,4 +1,4 @@
-# Báo cáo cá nhân — MSSV_HoTen
+# Báo cáo cá nhân — 2A202604122_DoQuangVinh
 
 > Đổi tên file theo quy tắc `MSSV_HoTen.md`, ví dụ `20241234_NguyenVanAn.md` (MSSV trước, dấu `_`, họ tên viết liền không dấu). Sửa cả dòng tiêu đề phía trên cho khớp.
 > Template chi tiết và prompt mẫu cho từng mục: [docs/01-worksheet.md](../../docs/01-worksheet.md).
@@ -6,11 +6,11 @@
 
 ## 1. Thông tin học viên
 
-- Họ tên:
-- MSSV:
+- Họ tên: Đỗ Quang Vinh
+- MSSV: 2A202604122
 - Email trường (không bắt buộc, repo có thể để public):
-- Tên nhóm:
-- Link repo nhóm:
+- Tên nhóm: Undefeated (làm cá nhân)
+- Link repo nhóm: https://github.com/quangvinh12a1/K5-L3B-DAY02-Undefeated-DiscoveryProblemFraming
 
 ---
 
@@ -20,18 +20,18 @@ Lăng kính: **Lặp lại** · **Tốn thời gian** · **Cần đọc, tổng 
 
 | # | Lăng kính | Job Story: Khi… tôi muốn… để… | Ai chịu ảnh hưởng? | Dấu hiệu thật (thời gian, tần suất, số người, bằng chứng) |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Lặp lại | Khi chuẩn bị nộp bài lab lên LMS, tôi muốn chắc chắn tên repo và tên file báo cáo đúng quy định, để không bị trừ 5 điểm vì sai tên | Tôi và học viên cùng lớp AI20K (mỗi lab đều phải nộp) | Lab Day 02 (30/11/2026): tôi đặt sai tên repo 2 lần trước khi đúng. Mất dưới 10 phút để đối chiếu với SUBMISSION.md. Việc này lặp lại ở mỗi lab có quy định đặt tên riêng |
+| 2 | Tốn thời gian | Khi bắt đầu làm trong repo dự án có yêu cầu nộp log quá trình làm việc, tôi muốn biết chắc log đã được ghi và gửi lên server chấm, để không mất điểm phần log mà không hề hay biết | Tôi và các học viên làm repo dự án có hook ghi log | Repo P-155: hook `pre-push` chưa được cài từ 25/11 đến 30/11/2026 nên thư mục `.ai-log` trống, 0 log được gửi. Mất dưới 15 phút để lấy key và tìm ra nguyên nhân |
+| 3 | Cần đọc, tổng hợp nhiều thông tin | Khi nhận đề lab mới, tôi muốn nắm được mình phải làm và nộp những gì, để bắt tay vào làm ngay mà không bỏ sót mục bị chấm điểm | Tôi và học viên cùng lớp | Đề Day 02 có 6 file hướng dẫn (README, RULES, CHECKPOINTS, RUBRIC, SUBMISSION, worksheet). Mỗi lab tôi mất dưới 15 phút đọc trước khi bắt đầu, nhưng vẫn suýt nộp sai tên repo (dòng 1) |
+| 4 | Lặp lại | Khi tạo API key mới trên portal (key chỉ hiện đúng 1 lần), tôi muốn lưu key vào đúng file `.env` của đúng repo, để không phải thu hồi và tạo lại key, và không lỡ commit key lên GitHub | Tôi và học viên AI20K phải dùng key cho từng repo dự án | Trang API keys trên Phoenix của tôi có 3 token đã tạo. Ngày 30/11/2026 tôi phải dán key mới vào `.env` của P-155. RULES.md trừ 5 điểm nếu commit key. |
+| 5 | Tốn thời gian | Khi mỗi ngày có thêm một lab mới, tôi muốn mở nhanh đúng thư mục repo của lab đang làm, để không sửa nhầm hay commit nhầm sang repo khác | Tôi | Thư mục `C:\aithucchien_2` đang chứa ít nhất 6 thư mục lab (`K5-Day8…`, `day8-goc`, `day9`, `K5-Day15…`, `P-155`, Day 02), lồng trong một repo git khác và ở trạng thái untracked. Đã sửa hoặc commit nhầm repo 1–2 lần |
 | 6 | | | | |
 | 7 | | | | |
 | 8 | | | | |
 
 **Nếu có dùng AI để gợi ý thêm:** ý nào AI gợi ý mà bạn giữ lại, ý nào bỏ và vì sao.
 
--
+- Dòng 1–5 là ý do Claude Code gợi ý, dựa trên những việc tôi gặp thật khi làm lab Day 02 và repo P-155 ngày 30/11/2026. Tôi giữ cả 3 vì đều là trải nghiệm của chính tôi, và tự điền số liệu thật.
 
 ---
 
