@@ -259,10 +259,10 @@ Do dự án được thực hiện một mình nên chưa có phản biện tr�
 
 | # | Lỗ hổng | Đồng ý? | Sửa ở v1 |
 |---:|---|---|---|
-| 1 | Success Metric có 3 chỉ số. "Tỷ lệ phát hiện thiếu hook 100% trong test case" đo **giải pháp** (script), không đo **problem**. Chỉ số "15 → 9 phút" là ước lượng, không phải pain chính | | |
-| 2 | Boundary nhắc tới "script" và OK/FAIL, tức là giải pháp đã lọt vào Problem Statement v0 (worksheet: "Problem Statement không chứa giải pháp") | | |
-| 3 | Impact "có thể mất dữ liệu log phục vụ chấm điểm" chưa được kiểm chứng (giả định #2 trong assumption map) | | |
-| 4 | Actor ghi là "học viên AI20K" nói chung, nhưng bằng chứng hiện chỉ đến từ 1 người (giả định #1 chưa kiểm chứng) | | |
+| 1 | Success Metric có 3 chỉ số. "Tỷ lệ phát hiện thiếu hook 100% trong test case" đo **giải pháp** (script), không đo **problem**. Chỉ số "15 → 9 phút" là ước lượng, không phải pain chính | Đồng ý | Giữ 1 metric chính: thời gian phát hiện lỗi hook |
+| 2 | Boundary nhắc tới "script" và OK/FAIL, tức là giải pháp đã lọt vào Problem Statement v0 (worksheet: "Problem Statement không chứa giải pháp") | Đồng ý | Boundary chỉ còn phân chia con người / công cụ / HITL |
+| 3 | Impact "có thể mất dữ liệu log phục vụ chấm điểm" chưa được kiểm chứng (giả định #2 trong assumption map) | Đồng ý | Thêm ghi chú "chưa kiểm chứng với người dùng khác" |
+| 4 | Actor ghi là "học viên AI20K" nói chung, nhưng bằng chứng hiện chỉ đến từ 1 người (giả định #1 chưa kiểm chứng) | Đồng ý | Thu hẹp actor thành học viên clone repo nhưng chưa setup |
 | 5 | Phần tự phản biện ở trên đã nói tới việc chọn Rule và không chọn Agent. Đây là nội dung của CP6 (mục 6), không phải phản biện Problem Statement v0 | | |
 
 ---
@@ -313,21 +313,34 @@ Vì sao bài toán không cần AI dự đoán hay tạo nội dung:
 
 | Trường | Nội dung |
 |---|---|
-| **Actor** | |
-| **Quy trình** | |
-| **Bottleneck** | |
-| **Impact** | |
-| **Success Metric** (baseline → target, cách đo) | |
-| **Boundary** | |
-| **AI intervention point** | |
-| **Mức chọn** | No AI / Rule / Workflow / Agent |
-| **Rủi ro & người kiểm tra** | |
+| **Actor** | Học viên clone repository có tích hợp Git hook nhưng chưa thực hiện setup. |
+| **Quy trình** | Học viên tạo API key trên Phoenix → lưu API key vào file `.env` → cài hook `pre-push` theo hướng dẫn README → làm việc, commit và push code hằng ngày → hook gửi log lên server → học viên kiểm tra kết quả gửi log. |
+| **Bottleneck** | Bước cài đặt Git hook `pre-push` sau khi clone repository. Đây là thao tác thủ công, dễ bị bỏ qua và không có cảnh báo khi chưa cài. Vì vậy, dù `git push` vẫn thành công, AI log không được gửi lên server. |
+| **Impact** | Vấn đề có thể khiến log không được gửi lên server trong nhiều ngày, làm người dùng mất thời gian tìm lỗi và ảnh hưởng đến quá trình chấm điểm. Tuy nhiên, đây mới là tác động ghi nhận từ trải nghiệm cá nhân, **chưa kiểm chứng với người dùng khác**. |
+| **Success Metric** (baseline → target, cách đo) | **Thời gian phát hiện lỗi hook chưa được cài đặt.** Baseline: có thể mất đến 5 ngày mới phát hiện lỗi. Target: phát hiện ngay trong lần kiểm tra đầu tiên sau khi clone và setup repository. Cách đo: ghi nhận thời điểm clone repo, thời điểm phát hiện hook chưa được cài và thời gian từ lúc phát sinh đến lúc phát hiện. |
+| **Boundary** | **Con người:** tự tạo API key, bảo mật thông tin cá nhân, kiểm tra cấu hình và xác nhận log đã được gửi thành công. **Công cụ:** không được tự ý tạo, đọc hoặc chia sẻ API key ra bên ngoài; không được tự động commit thông tin nhạy cảm; không được tự ý thay đổi dữ liệu hoặc cấu hình quan trọng khi chưa có sự đồng ý của người dùng. **HITL:** khi có lỗi liên quan đến API key, quyền truy cập hoặc gửi log thất bại, con người cần kiểm tra và quyết định cách xử lý. |
+| **AI intervention point** | Không có. Mọi điều cần kiểm tra đều có đúng/sai rõ ràng (hook có hay không, key là placeholder hay không, dòng `Submitted` có xuất hiện hay không), và đầu vào nhạy cảm (API key) không nên đưa cho AI đọc (mục 6.3). |
+| **Mức chọn** | Rule |
+| **Rủi ro & người kiểm tra** | Rủi ro lo nhất: API key bị lộ, hoặc log không được gửi lên server nhưng người dùng lại tưởng đã gửi thành công. Người kiểm tra: học viên trực tiếp sử dụng repository. Học viên xác nhận cấu hình, kiểm tra thông báo sau khi push và đối chiếu trạng thái log trên server. Nếu có lỗi bất thường, nhờ người hướng dẫn hoặc người có chuyên môn kiểm tra thêm. |
 
 **Thay đổi so với v0 và lý do:**
 
 | Trường | v0 | v1 | Vì sao đổi |
 |---|---|---|---|
-| | | | |
+| Actor | Học viên AI20K sử dụng repository có hook `pre-push` | Học viên clone repository có tích hợp Git hook nhưng chưa thực hiện setup | Bằng chứng mới đến từ trải nghiệm của một người, chưa đủ cơ sở để khẳng định tất cả học viên AI20K đều gặp vấn đề (phản biện #4) |
+| Success Metric | 3 chỉ số: thời gian phát hiện lỗi, thời gian xử lý 15 → 9 phút, tỷ lệ phát hiện thiếu hook 100% | 1 chỉ số chính: thời gian phát hiện lỗi hook chưa được cài | Mục tiêu quan trọng nhất là phát hiện vấn đề sớm, tránh mất log kéo dài (phản biện #1) |
+| Boundary | Nhắc tới "script" và OK/FAIL | Chỉ phân chia trách nhiệm con người / công cụ / HITL, không nêu giải pháp | Problem Statement không chứa giải pháp (phản biện #2) |
+| Impact | "Có thể mất dữ liệu log phục vụ chấm điểm…" | Giữ tác động đã quan sát, thêm ghi chú "chưa kiểm chứng với người dùng khác" | Tác động mới ghi nhận từ trải nghiệm cá nhân (phản biện #3) |
+| AI intervention point, Mức chọn, Rủi ro & người kiểm tra | Chưa có | Không có AI; Rule; rủi ro lộ key hoặc tưởng đã gửi log | Trường mới của v1 theo CP6 |
+
+**Phản biện v1 từ Claude Code** (chỉ ra lỗ hổng, không viết lại):
+
+| # | Lỗ hổng | Đồng ý? |
+|---:|---|---|
+| 1 | Boundary ghi công cụ "không được… **đọc** API key", nhưng hook bắt buộc phải đọc key trong `.env` để gửi log. Ý định có lẽ là "không được in ra hoặc gửi key đi nơi khác ngoài server chấm" | |
+| 2 | Baseline ghi "**có thể** mất đến 5 ngày", trong khi 5 ngày là số đã xảy ra thật (25/11–30/11). Chữ "có thể" làm yếu bằng chứng duy nhất đang có | |
+| 3 | Target "phát hiện ngay trong **lần kiểm tra** đầu tiên sau khi… setup" ngầm giả định đã có một bước kiểm tra (tức giải pháp). Mốc trung lập hơn là "lần `git push` đầu tiên" | |
+| 4 | Người kiểm tra "đối chiếu trạng thái log trên server": chưa rõ học viên có xem được log trên dashboard Phoenix hay không. Nếu không, bước kiểm tra này không thực hiện được | |
 
 **Tiêu chí đánh giá đầu ra của AI (3–5 tiêu chí):**
 
