@@ -163,12 +163,14 @@ Tôi dùng prompt "PM hoài nghi" trong worksheet với Claude Code cho cả 3 c
 
 | Checkpoint | Tôi dùng AI để làm gì? | AI hữu ích ở đâu? | AI sai hoặc hời hợt ở đâu? | Tôi sửa gì bằng nhận định của mình? |
 |---|---|---|---|---|
-| CP1 Scan | | | | |
-| CP2 Problem Card | | | | |
-| CP4 Research | | | | |
-| CP5 Quy trình | | | | |
-| CP5–6 Problem Statement | | | | |
-| CP6 Mức can thiệp / quyết định | | | | |
+| CP1 Scan | Nhờ Claude Code gợi ý problem dựa trên những việc tôi gặp trong buổi làm lab (đặt tên repo, cài hook log, lưu API key…) | Nhìn ra các việc tôi gặp thật mà tôi không nghĩ là "problem" (ví dụ hook chưa cài nên 0 log được gửi trong 5 ngày) | Cả 5 ý đều cùng một bối cảnh (thủ tục làm lab), thiếu lăng kính "Pain từ người khác". Khi tôi nhờ điền số liệu, AI không tự bịa mà đưa các mức ước lượng để tôi chọn. Khi ghi file, AI làm hỏng đường dẫn `C:\aithucchien_2` ở dòng 5 (chữ `\a` bị đổi thành ký tự lạ), và lặp lại đúng lỗi này khi điền bảng Dùng AI; cả hai lần AI tự phát hiện và sửa | Tự chọn mức thời gian và số lần theo trải nghiệm của mình; bỏ các ô không có số thật thay vì đoán. Ghi rõ trong mục 2 là ý do AI gợi ý |
+| CP2 Problem Card | Nhờ soạn 3 Problem Card và đóng vai "PM hoài nghi" phản biện | Phản biện chỉ ra bottleneck card #3 đặt sai bước và metric card #2 không phản ánh hậu quả thật | AI tự chia số phút từng bước từ tổng thời gian tôi đưa, nên số phút từng bước là ước lượng | Kiểm tra lại số phút từng bước và xác nhận khớp với trải nghiệm; đồng ý 4 điểm phản biện và sửa card theo đó |
+| CP3 Hội tụ | Nhờ gom cluster, vẽ cây OST và chấm điểm shortlist (không dùng AI cho phần pitch và câu hỏi phản biện) | Tách được opportunity với solution đội lốt trong cây OST | Điểm chấm là đánh giá của AI. Khi tôi nhờ viết câu hỏi phản biện "như thật", AI từ chối vì như vậy là bịa | Dùng câu hỏi gợi ý trong worksheet để tự phản biện và ghi rõ là tự phản biện; giữ lựa chọn candidate #1 sau khi đọc lại lý do |
+| CP4 Kiểm chứng | Nhờ soạn bộ câu hỏi survey theo The Mom Test và assumption map | Câu hỏi chỉ hỏi hành vi đã xảy ra, có câu đo cam kết (Q10) | Tôi từng nhờ AI tạo kết quả survey giả định; AI từ chối vì RULES cấm và rubric cho C7 = 0 | Giữ phần kiểm chứng ở trạng thái chưa có dữ liệu; kết quả survey phải do tôi tự thu từ người thật |
+| CP4 Research | Nhờ tìm và đọc trang chính thức của Pro Git, pre-commit, Husky | Tìm được câu nguyên văn "client-side hooks are not copied when you clone a repository" giải thích vì sao bước cài hook dễ bị bỏ sót | Một phần tóm tắt của AI sai: ban đầu nói trang `githooks` không nhắc tới clone, trong khi phần nguyên văn có; và trang Husky không hề nói script `prepare` tự chạy khi `npm install` | Chỉ giữ các ý có trích nguyên văn; tự mở lại từng link để kiểm tra trước khi nộp |
+| CP5 Quy trình | Nhờ chuyển quy trình sang sơ đồ Mermaid, viết quy trình tương lai và bảng before/after | Mermaid hiển thị được trên GitHub, đánh dấu rõ bước Rule và bước con người | Thời gian quy trình tương lai (~9 phút) là ước lượng, chưa đo. | Ghi rõ trong bảng before/after là "ước lượng, cần đo lại khi dùng thật" |
+| CP5–6 Problem Statement | Chỉ nhờ hướng dẫn cách viết 6 trường và phản biện; không nhờ viết thay | Gợi ý lấy từng trường từ quy trình ở mục 4 | — | Tự viết Problem Statement v0 và v1 |
+| CP6 Mức can thiệp / quyết định | Nhờ đặt bài vào ma trận, so sánh 4 mức và viết tiêu chí đánh giá cho giải pháp Rule | Lập luận "vì sao không chọn No AI" dùng được bằng chứng thật: README P-155 đã ghi cài hook là bắt buộc mà vẫn bị bỏ qua | AI dễ xác nhận lại cảm nhận "Rule" có sẵn từ CP2 thay vì thử thách nó; rủi ro Value vẫn chưa được kiểm chứng | Tự chấm 4 rủi ro và tự ra quyết định, có tính đến việc giả định #1 chưa được kiểm chứng |
 
 ---
 
