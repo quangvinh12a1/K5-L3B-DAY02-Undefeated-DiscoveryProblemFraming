@@ -249,38 +249,41 @@ Phản biện nhận được (từ AI hoặc nhóm khác) và nhóm có đồng
 
 ### 6.1. Ma trận độ mơ hồ × độ phức tạp
 
-Bài của nhóm nằm ở ô:
+Bài của nhóm nằm ở ô: **Độ mơ hồ thấp × Độ phức tạp thấp**. Đây là ô mà Rule hoặc Workflow đơn giản thường là đủ.
 
 Vì sao:
+
+- **Độ mơ hồ thấp:** mọi câu hỏi cần trả lời đều có đúng/sai rõ ràng. File `.git/hooks/pre-push` có tồn tại hay không. `AI_LOG_API_KEY` trong `.env` có còn là placeholder `<get-your-api-key-from-dashboard-phoenix>` hay không. Lần push có in dòng `[ai-log] Submitted N entries` hay không. Không có đầu ra nào kiểu "nhiều cách viết đều chấp nhận được".
+- **Độ phức tạp thấp:** chỉ 2–3 kiểm tra độc lập, đọc từ một nguồn duy nhất là repo trên máy. Bước sau không phụ thuộc vào kết quả suy luận của bước trước.
 
 ### 6.2. So sánh 4 mức
 
 | Mức | Phương án cho bài của nhóm | Đủ khi nào | Rủi ro | Chọn? |
 |---|---|---|---|---|
-| **No AI** (sửa quy trình) | | | | |
-| **Rule** | | | | |
-| **Workflow** | | | | |
-| **Agent** | | | | |
+| **No AI** (sửa quy trình) | Viết checklist "sau khi clone: cài hook, dán key, push thử, tìm dòng Submitted"; nhắc trong README | Học viên luôn đọc và làm đủ checklist | **Đã thất bại trong thực tế:** README của P-155 đã ghi cài hook là "bắt buộc… chạy một lần" mà tôi vẫn bỏ qua suốt 5 ngày. Research (pre-commit) cũng cho thấy hướng dẫn "hãy chạy lệnh này sau khi clone" vẫn để lại bước dễ quên | Không (giữ làm phương án quay về) |
+| **Rule** | Script setup tự cài hook; script kiểm tra in OK/FAIL cho 2 điều kiện (có hook, key không phải placeholder); hook in rõ dòng `Submitted N entries` | Mọi lỗi cần phát hiện đều mô tả được bằng điều kiện cố định (if/else) | Script báo OK sai; script vô tình in lộ key; học viên bỏ qua dòng FAIL | **Có** |
+| **Workflow** | Thêm một bước AI đọc output `git push` hoặc file log rồi giải thích lỗi bằng lời | Lỗi đa dạng, không liệt kê trước được | Thêm chi phí API và độ trễ cho mỗi lần push; AI có thể giải thích sai một lỗi mà rule đã phát hiện chính xác; phải gửi log ra ngoài | Không |
+| **Agent** | AI tự dò repo, tự cài hook, tự sửa `.env`, tự push thử | Các bước không định trước được và cần tự quyết bước tiếp theo | Agent tự sửa `.env` hoặc tự xử lý key vi phạm boundary (key do học viên tự quản lý). Rủi ro lộ key và commit nhầm `.env` | Không |
 
-**Mức chọn:**
+**Mức chọn:** Rule
 
-**Vì sao không chọn mức đơn giản hơn:**
+**Vì sao không chọn mức đơn giản hơn:** No AI (checklist, hướng dẫn trong README) chính là cách đang dùng và đã thất bại: README của P-155 ghi rõ bước cài hook là bắt buộc, nhưng bước này vẫn bị bỏ qua 5 ngày mà không có tín hiệu nào. Vấn đề không phải thiếu hướng dẫn, mà là **thiếu cảnh báo khi bỏ sót**. Muốn có cảnh báo tự động thì cần ít nhất một rule chạy được.
+
+**Vì sao không chọn mức cao hơn:** mọi điều cần kiểm tra đều có đúng/sai rõ ràng (6.1), nên rule phát hiện được 100% các trường hợp tôi đã gặp. Thêm AI không làm tăng khả năng phát hiện mà chỉ thêm chi phí, độ trễ, và một kiểu sai mới (AI giải thích sai).
 
 ### 6.3. AI Canvas rút gọn
 
-| Thành phần | Nội dung |
-|---|---|
-| **Prediction** — AI dự đoán / tạo ra gì? | |
-| **Judgment** — con người cân nhắc, quyết định gì? | |
-| **Action** — hành động cuối cùng là gì, ai làm? | |
-| **Outcome** — đo kết quả bằng gì? | |
-| **Input** — AI cần dữ liệu đầu vào gì mỗi lần chạy? Có sẵn không? | |
-| **Feedback** — lấy phản hồi ở đâu để cải thiện? | |
+**Không áp dụng** vì nhóm chọn Rule (theo hướng dẫn worksheet CP6, mục "Nếu nhóm chọn No AI hoặc Rule").
+
+Vì sao bài toán không cần AI dự đoán hay tạo nội dung:
+
+- Có đúng/sai rõ ràng: hook có hoặc không, key là placeholder hoặc không, dòng `Submitted` xuất hiện hoặc không.
+- Rule xử lý được toàn bộ các trường hợp đã gặp. Không có phần nào cần đọc hiểu ngôn ngữ, tóm tắt hay phán đoán.
+- Đầu vào nhạy cảm (API key trong `.env`) không nên đưa cho một mô hình AI đọc.
 
 ### 6.4. Hai câu hỏi của Google PAIR
 
-- Người dùng muốn **được hỗ trợ (augment)** hay **giao hẳn việc (automate)**? Bằng chứng:
-- AI sai kiểu nào tệ hơn, **báo nhầm** hay **bỏ sót**? Vì sao, và thiết kế đã xử lý thế nào:
+**Không áp dụng** vì nhóm chọn Rule. Tuy vậy, câu hỏi "sai kiểu nào tệ hơn" vẫn hữu ích cho thiết kế rule: **bỏ sót** (báo OK khi log thật ra không được gửi) tệ hơn **báo nhầm** (báo FAIL khi thật ra ổn). Bỏ sót lặp lại đúng lỗi âm thầm 5 ngày, còn báo nhầm chỉ khiến học viên mất 1–2 phút kiểm tra lại. Vì vậy rule nên nghiêng về báo FAIL khi không chắc.
 
 ---
 
@@ -306,11 +309,15 @@ Vì sao:
 
 **Tiêu chí đánh giá đầu ra của AI (3–5 tiêu chí):**
 
+Nhóm chọn Rule, nên tiêu chí viết cho **giải pháp không dùng AI** (script setup + script kiểm tra + dòng xác nhận của hook).
+
 | # | Tiêu chí | Đạt khi | Không đạt khi |
 |---:|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Phát hiện thiếu hook | Repo chưa có `.git/hooks/pre-push` thì script kiểm tra in **FAIL** kèm lệnh cài | Thiếu hook mà script vẫn in OK (bỏ sót, đúng lỗi 5 ngày) |
+| 2 | Phát hiện key chưa điền | `AI_LOG_API_KEY` còn là placeholder hoặc để trống thì in **FAIL** | Key placeholder mà vẫn in OK |
+| 3 | Không lộ key | Không có lần chạy nào in giá trị key ra terminal hay ghi vào file được commit | Giá trị key xuất hiện trong output hoặc trong commit |
+| 4 | Xác nhận gửi log rõ ràng | Lần push đầu tiên sau setup in dòng `[ai-log] Submitted N entries → 200` hoặc thông báo lỗi rõ | Push xong không có dòng nào cho biết log được gửi hay không |
+| 5 | Có đường quay về | Khi script kiểm tra lỗi, output chỉ ra bước kiểm tra tay (xem `.git/hooks/pre-push`, chạy `python scripts/submit_log.py`) | Script lỗi mà học viên không biết làm gì tiếp |
 
 ---
 
