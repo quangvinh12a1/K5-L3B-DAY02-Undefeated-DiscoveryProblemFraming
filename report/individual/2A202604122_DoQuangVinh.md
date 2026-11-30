@@ -180,15 +180,35 @@ Trả lời bằng trải nghiệm thật của bạn, tối thiểu 200 từ ch
 
 **6.1. Tôi học được gì khi nghe top 3 problems của các bạn khác?**
 
+Mình thấy thiếu nhất là một người cùng trao đổi và phản biện ý tưởng. Khi làm một mình, mình có thể tự quyết định mọi thứ nhanh hơn, nhưng đôi khi không nhận ra những điểm chưa hợp lý trong cách tiếp cận của mình. Nếu có thêm một người đồng hành, mình nghĩ sẽ dễ phát hiện lỗi và có nhiều góc nhìn khác nhau hơn.
+
 **6.2. Nhóm có lúc nào bị "solution-first" (nghĩ giải pháp trước khi hiểu vấn đề) không? Lúc đó nhóm nhận ra và xử lý thế nào?**
+
+Có. Đôi lúc mình muốn bắt tay vào làm hoặc tìm cách triển khai ngay khi vừa đọc yêu cầu mà chưa phân tích kỹ vấn đề. Điều này khiến mình có thể tập trung vào một giải pháp chưa thực sự phù hợp. Sau đó mình nhận ra cần hiểu rõ mục tiêu, yêu cầu và nguyên nhân trước khi lựa chọn cách giải quyết.
+
+Lúc phát hiện hook chưa được cài ở repo P-155, ý đầu tiên của mình là nghĩ đến việc viết script để tự động cài hook, vì mình muốn xử lý vấn đề nhanh và tránh phải cài thủ công nhiều lần. Tuy nhiên, sau đó mình nhận ra cần tìm hiểu nguyên nhân tại sao hook chưa được cài trước khi nghĩ đến giải pháp tự động hóa.
 
 **6.3. Tôi có đổi ý sau khi bị phản biện không? Kể một lần cụ thể.**
 
+Ban đầu mình thường nghĩ rằng chỉ cần giải pháp chạy được và đáp ứng yêu cầu cơ bản là ổn. Nhưng khi nhìn lại dưới góc độ người sử dụng và tính thực tế của giải pháp, mình nhận ra giải pháp chạy được chưa chắc đã là giải pháp tốt. Sau đó, mình chú ý hơn đến tính chính xác, khả năng mở rộng và trải nghiệm người dùng.
+
+Một lần cụ thể là ở Problem Card #3: bottleneck ban đầu mình ghi là "tìm thư mục lab", sau phản biện thì đổi thành "commit mà không kiểm tra đang đứng ở repo nào". Ban đầu mình chưa hoàn toàn đồng ý vì nghĩ việc tìm đúng thư mục là trở ngại trực tiếp khiến hook không hoạt động. Nhưng sau khi suy nghĩ lại, mình thấy vấn đề sâu hơn là quy trình commit chưa có bước kiểm tra repo và hook. Việc tìm thư mục chỉ là khó khăn trước mắt, còn thiếu bước kiểm tra mới là nguyên nhân khiến lỗi dễ lặp lại.
+
 **6.4. Kết quả kiểm chứng (phỏng vấn/survey/research) có làm tôi bất ngờ không? Điều gì?**
+
+Điều làm mình bất ngờ nhất là có những lỗi hoặc vấn đề không xuất hiện ngay khi làm mà chỉ phát hiện khi kiểm tra và thử nghiệm kỹ hơn. Mình cũng nhận ra việc research và đọc kỹ quy định quan trọng hơn mình nghĩ, vì đôi khi một chi tiết nhỏ cũng có thể ảnh hưởng đến toàn bộ hướng triển khai.
+
+Cụ thể, khi research mình đọc được trong Pro Git rằng hook phía client không được copy khi clone repository. Mình khá bất ngờ vì trước đó mình nghĩ khi clone repository thì các thành phần cần thiết, bao gồm cả hook, sẽ được giữ nguyên. Thông tin này giúp mình hiểu rằng đây không hẳn là lỗi do thao tác cá nhân mà còn liên quan đến cơ chế hoạt động của Git. Từ đó mình hiểu tại sao cần có hướng dẫn hoặc script cài hook riêng cho từng người.
 
 **6.5. Điều khó nhất khi viết Problem Statement là gì?**
 
+Phần khó nhất với mình là chuyển những gì mình hiểu thành một giải pháp có cấu trúc rõ ràng. Việc nghĩ ra ý tưởng có thể khá nhanh, nhưng giải thích tại sao chọn giải pháp đó, nó giải quyết vấn đề gì và có những hạn chế nào lại khó hơn. Điều này đòi hỏi mình phải hiểu vấn đề thực sự chứ không chỉ biết cách triển khai.
+
 **6.6. Nếu làm lại, tôi sẽ đổi gì? Tôi sẽ phản biện nhóm mạnh hơn ở điểm nào?**
+
+Nếu được làm lại, mình sẽ dành nhiều thời gian hơn cho bước phân tích yêu cầu và research trước khi bắt đầu làm. Mình cũng sẽ chia nhỏ công việc thành từng bước, kiểm tra kết quả sau mỗi phần thay vì làm liên tục đến cuối mới kiểm tra. Quan trọng nhất, mình sẽ chủ động đặt câu hỏi và phản biện chính giải pháp của mình để tránh đi quá xa theo một hướng chưa phù hợp.
+
+Nếu làm lại, mình sẽ tự scan khoảng 10 ý tưởng hoặc nguyên nhân có thể xảy ra trước khi hỏi AI. Sau đó mình sẽ gửi survey hoặc tìm người phản biện để kiểm chứng các giả định. Mình nghĩ cách này giúp bản thân chủ động suy nghĩ, tránh phụ thuộc quá sớm vào AI và có cơ sở tốt hơn để lựa chọn giải pháp.
 
 **6.7. Hiểu bài:** giải thích bằng 5–8 câu, không nhìn tài liệu, chuỗi *problem → quy trình → metric → boundary → mức can thiệp AI → quyết định* của bài nhóm mình.
 
