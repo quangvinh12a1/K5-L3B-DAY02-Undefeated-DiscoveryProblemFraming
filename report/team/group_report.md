@@ -93,16 +93,28 @@ Lý do một số điểm:
 
 | # | Giả định | Loại (Value / Usability / Feasibility / Viability) | Quan trọng (1–5) | Đã có bằng chứng (1–5) | Kiểm chứng trước? |
 |---:|---|---|---:|---:|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
+| 1 | Học viên khác cũng bỏ sót bước cài hook, hoặc không biết log của mình đã được gửi lên server chấm hay chưa | Value | 5 | 1 | **Có, kiểm chứng đầu tiên.** Nếu sai (mọi người đều thấy dòng `Submitted` ngay lần push đầu), problem chỉ còn là sơ suất cá nhân của tôi |
+| 2 | Không có log trên server chấm thì học viên thật sự bị mất điểm | Value | 5 | 3 | Có. README của P-155 ghi cài hook là "bắt buộc với học viên AI20K" và AI logs là deliverable #4 của Demo Day, nhưng chưa rõ bị trừ bao nhiêu điểm. Hỏi coach |
+| 3 | Thiếu hook và key còn là placeholder đều kiểm tra được hoàn toàn bằng rule, không cần AI | Feasibility | 4 | 4 | Không. Đã thấy trong P-155: hook là file `.git/hooks/pre-push`, `.env.example` có placeholder cố định `<get-your-api-key-from-dashboard-phoenix>`, `submit_log.py` in dòng kết quả rõ ràng |
+| 4 | Học viên sẽ đọc kết quả OK/FAIL và sửa ngay, thay vì bỏ qua | Usability | 4 | 1 | Để sau. Chỉ kiểm chứng được khi có bản thử. Survey Q8 cho biết hiện họ có tự kiểm tra gì không |
+| 5 | Dòng `[ai-log] Submitted N entries` đủ nổi bật để học viên nhận ra giữa output dài của `git push` | Usability | 3 | 2 | Để sau. Survey Q4 cho biết có bao nhiêu người đang kiểm tra bằng dòng này |
+| 6 | Repo template của khóa học cho phép thêm bước kiểm tra vào script setup có sẵn | Viability | 3 | 2 | Để sau. P-155 đã có sẵn `scripts/setup.sh` và `scripts/setup_hooks.ps1`, nhưng chưa biết ban tổ chức có nhận thay đổi không |
 
-*Điền 4–6 giả định; xóa dòng thừa.*
+Chấm điểm: **Quan trọng** = nếu giả định sai thì bài có sụp không (5 = sụp hoàn toàn). **Đã có bằng chứng** = bằng chứng hiện có mạnh đến đâu (1 = chỉ là tôi đoán, 5 = đã thấy rõ).
 
-Giả định nhóm kiểm chứng trong buổi này:
+```text
+              Bằng chứng THẤP            Bằng chứng CAO
+Quan trọng   ┌─────────────────────────┬──────────────────────┐
+  CAO        │ #1 người khác cũng gặp   │ #3 kiểm tra bằng rule │
+             │ #4 đọc kết quả OK/FAIL   │ #2 mất log = mất điểm │
+             │  ← KIỂM CHỨNG TRƯỚC      │   (một phần)          │
+             ├─────────────────────────┼──────────────────────┤
+  THẤP       │ #5 dòng Submitted rõ     │                      │
+             │ #6 template cho phép sửa │                      │
+             └─────────────────────────┴──────────────────────┘
+```
+
+Giả định nhóm kiểm chứng trong buổi này: **#1.** Cách kiểm chứng là micro survey 10 câu theo The Mom Test (`report/assets/cp4-survey-questions.md`); Q3, Q5, Q6 đo trực tiếp giả định này. Giả định #2 sẽ được hỏi thêm với coach.
 
 ### 3.2. Kiểm chứng
 
