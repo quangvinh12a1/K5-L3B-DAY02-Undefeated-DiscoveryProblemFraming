@@ -146,16 +146,16 @@ Tôi dùng prompt "PM hoài nghi" trong worksheet với Claude Code cho cả 3 c
 
 | Hoạt động | Tôi đã làm gì? | Kết quả / ảnh hưởng tới bài nhóm |
 |---|---|---|
-| Pitch Problem Card | | |
-| Phản biện bài của bạn khác | Câu hỏi tôi đã đặt: | |
-| Nhận phản biện | Câu hỏi tôi nhận được: | Tôi đã sửa gì: |
-| Gom cluster / cây OST | | |
-| Chọn candidate problem | | |
-| Kiểm chứng / research | | |
-| Quy trình nhóm | | |
-| Problem Statement | | |
-| Mức can thiệp AI | | |
-| Quyết định | | |
+| Pitch Problem Card | Không có người nghe pitch (nhóm 1 người, làm bổ sung ở nhà). Tôi trình bày 3 card trong bảng pitch mục 2.1 báo cáo nhóm và chọn card #1 làm card muốn pitch nhất | Card #1 (log không được gửi lên server chấm) trở thành candidate được chọn |
+| Phản biện bài của bạn khác | Câu hỏi tôi đã đặt: không có, vì nhóm chỉ có 1 người | — |
+| Nhận phản biện | Câu hỏi tôi nhận được: tự phản biện bằng 3 câu hỏi gợi ý trong worksheet CP3 (ví dụ "Ai ngoài bạn gặp vấn đề này? Bạn có bằng chứng không?"), cộng phản biện của AI ở CP2 (vai "PM hoài nghi") | Tôi đã sửa gì: đổi bottleneck card #3 từ "tìm thư mục lab" sang "commit không kiểm tra repo"; đổi metric card #2 sang số lần đặt sai tên; đưa câu hỏi "ai khác gặp vấn đề này" thành giả định #1 cần kiểm chứng ở CP4 |
+| Gom cluster / cây OST | Gom 5 candidate thành 3 cluster; vẽ cây OST với outcome "Không mất điểm lab vì lỗi thủ tục"; gạch bỏ 4 ý là solution đội lốt | Mục 2.2–2.3 báo cáo nhóm |
+| Chọn candidate problem | Chấm điểm shortlist 3 card theo 7 tiêu chí; chọn #1 (30 điểm), ghi lý do loại #2, #3, #4, #5 | Mục 2.4 báo cáo nhóm |
+| Kiểm chứng / research | Viết assumption map 6 giả định; soạn bộ câu hỏi survey 10 câu theo The Mom Test; research 3 nguồn (Pro Git, pre-commit, Husky) và tự mở lại từng link | Mục 3.1, 3.3 báo cáo nhóm và `report/assets/cp4-survey-questions.md`. Survey chưa thu được câu trả lời |
+| Quy trình nhóm | Vẽ quy trình hiện tại và tương lai (Mermaid), bảng before/after; xác nhận số phút từng bước | Mục 4 báo cáo nhóm |
+| Problem Statement | *[Điền sau khi tự viết Problem Statement v0 và v1]* | |
+| Mức can thiệp AI | Đặt bài vào ma trận, so sánh 4 mức, chọn Rule, viết 5 tiêu chí đánh giá cho giải pháp không dùng AI | Mục 6 và tiêu chí đánh giá ở mục 7 báo cáo nhóm |
+| Quyết định | *[Điền sau khi tự chấm 4 rủi ro và ra quyết định ở mục 8 báo cáo nhóm]* | |
 
 ---
 
