@@ -118,26 +118,25 @@ Giả định nhóm kiểm chứng trong buổi này: **#1.** Cách kiểm chứ
 
 ### 3.2. Kiểm chứng
 
-Cách đã dùng: Phỏng vấn / Survey / Log, ticket, review
+Cách đã dùng: **Log của chính tôi** (repo P-155). Bộ câu hỏi survey đã soạn (`report/assets/cp4-survey-questions.md`) nhưng **chưa thu được câu trả lời nào**: tôi làm bài bổ sung tại nhà, không gặp được bạn học hay coach trong buổi. Không có buổi phỏng vấn nào.
 
-Interview snapshot (mỗi buổi phỏng vấn một bảng, hoặc đặt file trong `report/assets/cp4-interview-snapshot-N.md`):
+> Mục này **không có dữ liệu từ người khác**. Mọi tín hiệu dưới đây đến từ trải nghiệm của một người (tôi), nên giả định #1 vẫn **chưa được kiểm chứng**.
 
-| Trường | Nội dung |
-|---|---|
-| Người được hỏi (vai trò, không ghi tên thật) | |
-| Câu nói đáng nhớ nhất (nguyên văn) | |
-| Lần gần nhất gặp vấn đề này: chuyện gì đã xảy ra? | |
-| Hiện đang xử lý bằng cách nào (workaround)? | |
-| Mất bao lâu, bao lần? | |
-| Insight / opportunity rút ra | |
+Interview snapshot: **không có** (chưa phỏng vấn ai).
 
 Tổng hợp:
 
 | Nguồn | Số người / số mẫu | Tín hiệu xác nhận | Tín hiệu phản bác |
 |---|---:|---|---|
-| | | | |
+| Log của tôi trên repo P-155 (25/11–30/11/2026) | 1 người, 1 repo | 5 ngày push mà không có log nào được gửi, không có thông báo lỗi; chỉ phát hiện khi tự mở `.ai-log` và đọc `scripts/submit_log.py` | README của P-155 **có ghi** bước cài hook là bắt buộc. Lỗi có thể chỉ do tôi đọc lướt, không phải do quy trình |
+| Survey CP4 (Google Form) | 0 câu trả lời | — | — |
+| Research (mục 3.3) | 3 nguồn tài liệu | Pro Git xác nhận client-side hook không được copy khi clone; pre-commit và Husky tồn tại để xử lý đúng việc cài hook sau clone, cho thấy đây là vấn đề chung của Git | Research chỉ cho thấy vấn đề kỹ thuật có thật, **không** cho biết học viên AI20K có gặp hay không |
 
-**Nhóm đã sửa problem thế nào sau kiểm chứng:**
+**Nhóm đã sửa problem thế nào sau kiểm chứng:** Vì chưa có dữ liệu từ người khác và có một tín hiệu phản bác (README đã ghi rõ bước này), tôi không mở rộng problem mà thu hẹp lại:
+
+- Actor ở Problem Statement v1 đổi từ "học viên AI20K" thành "học viên clone repository có tích hợp Git hook nhưng chưa thực hiện setup" (mục 7).
+- Impact ở v1 ghi rõ "chưa kiểm chứng với người dùng khác".
+- Quyết định là **Not Yet**, kèm ngưỡng dừng: cần ít nhất 5 câu trả lời survey trước 07/12/2026 (mục 8).
 
 ### 3.3. Research giải pháp đã có
 
