@@ -136,7 +136,7 @@ Tổng hợp:
 
 - Actor ở Problem Statement v1 đổi từ "học viên AI20K" thành "học viên clone repository có tích hợp Git hook nhưng chưa thực hiện setup" (mục 7).
 - Impact ở v1 ghi rõ "chưa kiểm chứng với người dùng khác".
-- Quyết định là **Not Yet**, kèm ngưỡng dừng: cần ít nhất 5 câu trả lời survey trước 07/12/2026 (mục 8).
+- Quyết định là **Not Yet**, kèm ngưỡng dừng: cần ít nhất 5 câu trả lời survey trước 02/12/2026, 23:59 (mục 8).
 
 ### 3.3. Research giải pháp đã có
 
@@ -381,7 +381,7 @@ Nhóm chọn Rule, nên tiêu chí viết cho **giải pháp không dùng AI** (
 
 **Nếu No-Go — nên làm gì thay AI:** Không áp dụng (bài đã chọn Rule, không dùng AI). Nếu kết quả kiểm chứng phản bác giả định #1, quay về No AI: một dòng checklist cá nhân "push lần đầu phải thấy dòng `Submitted`".
 
-**Ngưỡng dừng:** Nếu sau 1 tuần (đến 07/12/2026) survey có ít nhất 5 câu trả lời mà dưới 2 người chọn "3 ngày trở lên" / "vẫn chưa chắc" ở Q5 hoặc kể được một lần log không được gửi ở Q6, thì dừng hướng Rule và quay về checklist cá nhân (No AI). Nếu sau 1 tuần chưa đủ 5 câu trả lời, giữ Not Yet và thu hẹp actor thành "chính tôi".
+**Ngưỡng dừng:** Đến 02/12/2026, 23:59 cần ít nhất 5 câu trả lời survey. Ngưỡng xác nhận vấn đề là ít nhất 3/5 người gặp lỗi (chọn "3 ngày trở lên" / "vẫn chưa chắc" ở Q5, hoặc kể được một lần log không được gửi ở Q6). Nếu có dưới 3 người gặp lỗi, quay lại bước Problem Framing để xem xét lại vấn đề và đối tượng người dùng. Nếu đến hạn chưa đủ 5 câu trả lời, giữ Not Yet và thu hẹp actor thành "chính tôi".
 
 ---
 

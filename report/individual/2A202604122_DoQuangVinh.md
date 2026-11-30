@@ -155,7 +155,7 @@ Tôi dùng prompt "PM hoài nghi" trong worksheet với Claude Code cho cả 3 c
 | Quy trình nhóm | Vẽ quy trình hiện tại và tương lai (Mermaid), bảng before/after; xác nhận số phút từng bước | Mục 4 báo cáo nhóm |
 | Problem Statement | Tự viết v0; nhận 5 điểm phản biện từ Claude Code, đồng ý 4 điểm; viết v1 (thu hẹp actor, giữ 1 metric chính, bỏ giải pháp khỏi Boundary, ghi Impact chưa kiểm chứng); nhận thêm 4 điểm phản biện v1 và sửa cả 4 | Mục 5, 7 báo cáo nhóm |
 | Mức can thiệp AI | Đặt bài vào ma trận, so sánh 4 mức, chọn Rule, viết 5 tiêu chí đánh giá cho giải pháp không dùng AI | Mục 6 và tiêu chí đánh giá ở mục 7 báo cáo nhóm |
-| Quyết định | Chấm 4 rủi ro (Value Cao, Usability TB, Feasibility Thấp, Viability TB); chọn Not Yet; đặt ngưỡng dừng 1 tuần, ít nhất 5 câu trả lời survey, dưới 2 người gặp lỗi thì quay về checklist | Mục 8 báo cáo nhóm |
+| Quyết định | Chấm 4 rủi ro (Value Cao, Usability TB, Feasibility Thấp, Viability TB); chọn Not Yet; đặt ngưỡng dừng đến 02/12/2026: ít nhất 5 câu trả lời survey, dưới 3/5 người gặp lỗi thì quay lại Problem Framing | Mục 8 báo cáo nhóm |
 
 ---
 
@@ -211,6 +211,13 @@ Nếu được làm lại, mình sẽ dành nhiều thời gian hơn cho bước
 Nếu làm lại, mình sẽ tự scan khoảng 10 ý tưởng hoặc nguyên nhân có thể xảy ra trước khi hỏi AI. Sau đó mình sẽ gửi survey hoặc tìm người phản biện để kiểm chứng các giả định. Mình nghĩ cách này giúp bản thân chủ động suy nghĩ, tránh phụ thuộc quá sớm vào AI và có cơ sở tốt hơn để lựa chọn giải pháp.
 
 **6.7. Hiểu bài:** giải thích bằng 5–8 câu, không nhìn tài liệu, chuỗi *problem → quy trình → metric → boundary → mức can thiệp AI → quyết định* của bài nhóm mình.
+
+1. **Problem:** Học viên clone repository có tích hợp Git hook nhưng chưa chạy setup gặp tình trạng hook không được cài, khiến AI log không được gửi lên server mà bản thân không biết.
+2. **Quy trình:** Bottleneck nằm ở bước cài đặt Git hook sau khi clone repository. Đây là bước thủ công, dễ bị bỏ qua và không có cơ chế cảnh báo khi thiếu hook.
+3. **Metric:** Đo thời gian phát hiện lỗi hook chưa được cài, baseline là 5 ngày (25/11–30/11/2026), target là phát hiện ngay trong lần `git push` đầu tiên.
+4. **Boundary:** Công cụ không được in API key ra terminal, gửi key cho bên thứ ba hoặc commit key lên repository. Con người phải tự tạo, bảo mật API key, kiểm tra cấu hình và xác nhận log gửi thành công qua dòng `[ai-log] Submitted N entries`.
+5. **Mức can thiệp:** Chọn Rule-based automation vì vấn đề có điều kiện kiểm tra rõ ràng như hook đã cài hay chưa, API key có tồn tại hay không. Không chọn mức thấp hơn vì chỉ hướng dẫn thủ công không đảm bảo người dùng thực hiện; không chọn AI Agent vì không cần AI tự đưa ra quyết định phức tạp, dễ tăng chi phí và rủi ro bảo mật.
+6. **Quyết định:** Not Yet – chưa đủ bằng chứng để quyết định triển khai chính thức. Vấn đề hiện mới được xác nhận với 1 người (bản thân người thực hiện dự án), survey hiện có 0 câu trả lời. Ngưỡng dừng: đến 02/12/2026, 23:59 cần ít nhất 5 câu trả lời survey, ngưỡng xác nhận vấn đề là ít nhất 3/5 người gặp lỗi; nếu có dưới 3 người gặp lỗi, quay lại bước Problem Framing để xem xét lại vấn đề và đối tượng người dùng.
 
 ---
 
