@@ -232,16 +232,38 @@ Phương án quay về: script kiểm tra lỗi hoặc không chạy được
 
 | Trường | Nội dung |
 |---|---|
-| **Actor** | |
-| **Quy trình** | |
-| **Bottleneck** | |
-| **Impact** | |
-| **Success Metric** (baseline → target, cách đo) | |
-| **Boundary** (AI không được làm gì; khi nào cần con người kiểm tra — HITL) | |
+| **Actor** | Học viên AI20K sử dụng repository dự án có tích hợp Git hook `pre-push` để tự động gửi AI log lên server chấm bài. |
+| **Quy trình** | Học viên tạo API key trên Phoenix → lưu API key vào file `.env` → cài hook `pre-push` theo hướng dẫn README → làm việc, commit và push code hằng ngày → hook gửi log lên server → học viên kiểm tra kết quả gửi log. |
+| **Bottleneck** | Bước cài đặt Git hook `pre-push` sau khi clone repository. Đây là thao tác thủ công, dễ bị bỏ qua và không có cảnh báo khi chưa cài. Vì vậy, dù `git push` vẫn thành công, AI log không được gửi lên server. |
+| **Impact** | Học viên có thể mất dữ liệu log phục vụ chấm điểm, không biết mình đang gặp lỗi và chỉ phát hiện sau nhiều ngày. Trong trường hợp thực tế của dự án, lỗi kéo dài 5 ngày (25/11–30/11/2026), khiến log không được gửi lên server. Ngoài ra, học viên mất thời gian kiểm tra thủ công và tìm nguyên nhân. |
+| **Success Metric** (baseline → target, cách đo) | Thời gian phát hiện lỗi: từ 5 ngày xuống còn ngay lần push đầu tiên. Thời gian xử lý quy trình: từ khoảng 15 phút xuống khoảng 9 phút. Tỷ lệ phát hiện thiếu hook: mục tiêu 100% trong các test case. Cách đo: ghi nhận thời điểm setup, thời điểm phát hiện lỗi, tổng thời gian xử lý và chạy thử script với các trường hợp có/không có hook, API key hợp lệ/không hợp lệ. |
+| **Boundary** (AI không được làm gì; khi nào cần con người kiểm tra — HITL) | Không sử dụng AI để tự tạo hoặc tự ghi API key vào `.env`; không được hiển thị API key trên terminal hoặc commit file `.env`. Script chỉ được kiểm tra điều kiện và trả về OK/FAIL, không tự ý thay đổi thông tin nhạy cảm. Con người phải tự tạo và nhập API key, kiểm tra kết quả OK/FAIL sau setup và xác nhận dòng `Submitted N entries` sau lần push đầu tiên. Nếu kiểm tra thất bại, học viên phải kiểm tra thủ công và xử lý trước khi tiếp tục. |
+
+Các số liệu baseline và target trên lấy theo quy trình trước/sau được ghi trong báo cáo nhóm (mục 4.3). Target là kỳ vọng thiết kế, chưa phải kết quả pilot đã được xác nhận.
 
 Phản biện nhận được (từ AI hoặc nhóm khác) và nhóm có đồng ý không:
 
--
+**Tự phản biện:**
+
+Ban đầu, mình cho rằng vấn đề chính chỉ là học viên quên cài Git hook sau khi clone repository. Tuy nhiên, qua quá trình research và tự phản biện, mình nhận ra nguyên nhân sâu hơn là quy trình setup không có cơ chế kiểm tra và cảnh báo khi hook chưa được cài.
+
+Một thông tin quan trọng từ tài liệu Pro Git là client-side hooks không được tự động copy khi clone repository. Điều này giúp mình hiểu rằng đây không đơn thuần là lỗi thao tác cá nhân mà còn là đặc điểm trong cách Git hoạt động.
+
+Mình đồng ý với phản biện này. Vì vậy, thay vì chỉ bổ sung hướng dẫn trong README, mình chọn giải pháp Rule: tự động cài hook bằng script setup, kiểm tra hook và API key, sau đó hiển thị OK/FAIL để học viên biết trạng thái hệ thống.
+
+Mình không chọn AI Agent vì các điều kiện cần kiểm tra đều có thể xác định bằng những quy tắc đúng/sai rõ ràng. Sử dụng AI trong trường hợp này sẽ làm tăng độ phức tạp, chi phí và rủi ro bảo mật mà không mang lại lợi ích tương xứng.
+
+Do dự án được thực hiện một mình nên chưa có phản biện trực tiếp từ thành viên khác. Đây là kết quả tự phản biện kết hợp với research tài liệu kỹ thuật.
+
+**Phản biện từ Claude Code** (prompt phản biện Problem Statement trong worksheet: chỉ ra lỗ hổng, không viết lại):
+
+| # | Lỗ hổng | Đồng ý? | Sửa ở v1 |
+|---:|---|---|---|
+| 1 | Success Metric có 3 chỉ số. "Tỷ lệ phát hiện thiếu hook 100% trong test case" đo **giải pháp** (script), không đo **problem**. Chỉ số "15 → 9 phút" là ước lượng, không phải pain chính | | |
+| 2 | Boundary nhắc tới "script" và OK/FAIL, tức là giải pháp đã lọt vào Problem Statement v0 (worksheet: "Problem Statement không chứa giải pháp") | | |
+| 3 | Impact "có thể mất dữ liệu log phục vụ chấm điểm" chưa được kiểm chứng (giả định #2 trong assumption map) | | |
+| 4 | Actor ghi là "học viên AI20K" nói chung, nhưng bằng chứng hiện chỉ đến từ 1 người (giả định #1 chưa kiểm chứng) | | |
+| 5 | Phần tự phản biện ở trên đã nói tới việc chọn Rule và không chọn Agent. Đây là nội dung của CP6 (mục 6), không phải phản biện Problem Statement v0 | | |
 
 ---
 
