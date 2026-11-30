@@ -153,9 +153,9 @@ Tôi dùng prompt "PM hoài nghi" trong worksheet với Claude Code cho cả 3 c
 | Chọn candidate problem | Chấm điểm shortlist 3 card theo 7 tiêu chí; chọn #1 (30 điểm), ghi lý do loại #2, #3, #4, #5 | Mục 2.4 báo cáo nhóm |
 | Kiểm chứng / research | Viết assumption map 6 giả định; soạn bộ câu hỏi survey 10 câu theo The Mom Test; research 3 nguồn (Pro Git, pre-commit, Husky) và tự mở lại từng link | Mục 3.1, 3.3 báo cáo nhóm và `report/assets/cp4-survey-questions.md`. Survey chưa thu được câu trả lời |
 | Quy trình nhóm | Vẽ quy trình hiện tại và tương lai (Mermaid), bảng before/after; xác nhận số phút từng bước | Mục 4 báo cáo nhóm |
-| Problem Statement | *[Điền sau khi tự viết Problem Statement v0 và v1]* | |
+| Problem Statement | Tự viết v0; nhận 5 điểm phản biện từ Claude Code, đồng ý 4 điểm; viết v1 (thu hẹp actor, giữ 1 metric chính, bỏ giải pháp khỏi Boundary, ghi Impact chưa kiểm chứng); nhận thêm 4 điểm phản biện v1 và sửa cả 4 | Mục 5, 7 báo cáo nhóm |
 | Mức can thiệp AI | Đặt bài vào ma trận, so sánh 4 mức, chọn Rule, viết 5 tiêu chí đánh giá cho giải pháp không dùng AI | Mục 6 và tiêu chí đánh giá ở mục 7 báo cáo nhóm |
-| Quyết định | *[Điền sau khi tự chấm 4 rủi ro và ra quyết định ở mục 8 báo cáo nhóm]* | |
+| Quyết định | Chấm 4 rủi ro (Value Cao, Usability TB, Feasibility Thấp, Viability TB); chọn Not Yet; đặt ngưỡng dừng 1 tuần, ít nhất 5 câu trả lời survey, dưới 2 người gặp lỗi thì quay về checklist | Mục 8 báo cáo nhóm |
 
 ---
 

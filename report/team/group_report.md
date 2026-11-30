@@ -8,7 +8,7 @@
 - Tên nhóm: Undefeated
 - Thành viên: xem `TEAM.md`
 - Candidate problem được chọn (1 câu): Học viên làm repo dự án có hook ghi log không biết log đã được gửi lên server chấm hay chưa, vì bước cài hook bị bỏ qua mà không có cảnh báo
-- Quyết định cuối: Go / Not Yet / No-Go
+- Quyết định cuối: **Not Yet** (xem mục 8)
 
 ---
 

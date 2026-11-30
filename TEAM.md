@@ -6,7 +6,7 @@
 
 - Tên nhóm: Undefeated (1 thành viên, làm cá nhân)
 - Candidate problem nhóm chọn (1 câu): Học viên làm repo dự án có hook ghi log không biết log đã được gửi lên server chấm hay chưa, vì bước cài hook bị bỏ qua mà không có cảnh báo
-- Quyết định cuối (Go / Not Yet / No-Go): *[điền sau khi viết xong mục 8 báo cáo nhóm]*
+- Quyết định cuối (Go / Not Yet / No-Go): **Not Yet**. Rủi ro Value còn Cao vì chưa có bằng chứng ngoài trải nghiệm của tôi; cần survey ít nhất 5 câu trả lời trước 07/12/2026 (mục 8 báo cáo nhóm)
 
 ## Thành viên
 
