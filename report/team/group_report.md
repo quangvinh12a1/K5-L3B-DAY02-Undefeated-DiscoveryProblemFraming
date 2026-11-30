@@ -5,70 +5,85 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm:
+- Tên nhóm: Undefeated
 - Thành viên: xem `TEAM.md`
-- Candidate problem được chọn (1 câu):
+- Candidate problem được chọn (1 câu): Học viên làm repo dự án có hook ghi log không biết log đã được gửi lên server chấm hay chưa, vì bước cài hook bị bỏ qua mà không có cảnh báo
 - Quyết định cuối: Go / Not Yet / No-Go
 
 ---
 
 ## 2. Hội tụ nhóm (CP3)
 
+Nhóm Undefeated có 1 thành viên (làm cá nhân), 5 candidate từ CP1, trong đó 3 candidate đã viết thành Problem Card ở CP2.
+
 ### 2.1. Pitch
 
 | # | Người đưa ra | Candidate (Job Story ngắn) | Actor | Bottleneck | Câu hỏi phản biện nhận được (ai hỏi) |
 |---:|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
-| 7 | | | | | |
-| 8 | | | | | |
-| 9 | | | | | |
-| 10 | | | | | |
-| 11 | | | | | |
-| 12 | | | | | |
+| 1 | Đỗ Quang Vinh | Khi bắt đầu repo dự án có yêu cầu nộp log, muốn biết chắc log đã gửi lên server chấm | Học viên AI20K làm repo có hook ghi log | Bước cài hook `pre-push` bị bỏ qua mà không có cảnh báo; trễ 5 ngày mới phát hiện | *Tự phản biện* (làm cá nhân, ở nhà; câu hỏi lấy từ bộ câu hỏi gợi ý trong worksheet CP3): "Ai ngoài bạn gặp vấn đề này? Bạn có bằng chứng không?" |
+| 2 | Đỗ Quang Vinh | Khi nộp lab, muốn chắc tên repo và tên file đúng quy định | Học viên AI20K nộp lab qua GitHub | Đối chiếu tên bằng mắt, sót lỗi hoa/thường và tên nhóm; sai 2 lần ở Day 02 | *Tự phản biện* (câu hỏi từ worksheet CP3): "Nếu không có AI, cách đơn giản nhất để giảm một nửa thời gian là gì?" |
+| 3 | Đỗ Quang Vinh | Khi có nhiều lab cùng lúc, muốn mở đúng repo của lab đang làm | Tôi | Commit mà không kiểm tra đang đứng ở repo nào; đã commit nhầm 1–2 lần | *Tự phản biện* (câu hỏi từ worksheet CP3): "Lần gần nhất chuyện này xảy ra là khi nào? Mất bao lâu?" |
+| 4 | Đỗ Quang Vinh | Khi nhận đề lab mới, muốn nắm phải làm và nộp gì (CP1 dòng 3, không làm card) | Học viên AI20K | Đọc 6 file hướng dẫn, dưới 15 phút mỗi lab | — (không pitch) |
+| 5 | Đỗ Quang Vinh | Khi tạo API key mới, muốn lưu đúng `.env` của đúng repo (CP1 dòng 4, không làm card) | Học viên AI20K | Key chỉ hiện 1 lần, phải dán tay vào `.env` | — (không pitch) |
+
+Ghi chú: nhóm chỉ có 1 người và tôi làm bổ sung ở nhà, nên không có người khác nghe pitch. Theo RULES.md (CP3: "Tự trình bày và tự đặt câu hỏi phản biện"), tôi tự đặt cho mỗi card một câu hỏi lấy từ danh sách câu hỏi gợi ý trong worksheet, không dùng AI. Câu hỏi ở card #1 chưa trả lời được bằng bằng chứng của người khác, nên tôi đưa nó thành giả định cần kiểm chứng ở CP4.
 
 ### 2.2. Cluster
 
 | Cluster | Các candidate | Pattern chung |
 |---|---|---|
-| A | | |
-| B | | |
-| C | | |
+| A — Đúng quy định nộp bài | #2 (tên repo/file), #4 (đọc 6 file hướng dẫn) | Quy định nộp bài nằm rải rác trong nhiều file, học viên tự đối chiếu bằng mắt |
+| B — Setup repo bị bỏ sót | #1 (hook gửi log), #5 (API key trong `.env`) | Bước setup thủ công làm một lần; bỏ sót thì không có cảnh báo, chỉ lộ ra khi đã muộn |
+| C — Làm việc nhầm repo | #3 (commit nhầm repo) | Nhiều thư mục lab lồng nhau, dễ đứng sai chỗ |
 
 ### 2.3. Opportunity Solution Tree rút gọn
 
 Gốc là **1 outcome**. Nhánh là **opportunity** (nhu cầu, pain), không phải tính năng hay công cụ.
 
 ```text
-OUTCOME: 
-├── Opportunity A: 
-├── Opportunity B: 
-└── Opportunity C: 
+OUTCOME: Không mất điểm lab vì lỗi thủ tục (lỗi không nằm ở nội dung bài)
+         — đo bằng số lỗi thủ tục bị phát hiện mỗi lab
+├── Opportunity A: Không chắc bài nộp đã đúng tên và cấu trúc quy định trước deadline
+├── Opportunity B: Bước setup bị bỏ sót mà không ai biết cho đến khi quá muộn
+└── Opportunity C: Dễ làm việc và commit nhầm repo khi có nhiều lab cùng lúc
 ```
 
 Những ý đã gạch bỏ vì là solution đội lốt opportunity:
 
--
+- ~~"Thiếu script regex kiểm tên repo"~~: đây là cách giải cho opportunity A.
+- ~~"Cần GitHub Action kiểm tra bài nộp"~~: solution, gắn với tên công cụ.
+- ~~"Cần chatbot hỏi đáp quy định lab"~~: solution, và nhảy sang AI trước khi hiểu pain.
+- ~~"Hook phải tự cài khi clone"~~: solution cho opportunity B.
 
 ### 2.4. Chấm điểm shortlist (1–5)
 
 | Candidate | Actor rõ | Quy trình rõ | Pain có bằng chứng | Impact đo được | Vừa sức lab | So sánh được No AI/Rule/Workflow/Agent | Nhóm hiểu domain | Tổng |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
+| #1 Log không được gửi lên server chấm | 4 | 5 | 3 | 4 | 5 | 4 | 5 | **30** |
+| #2 Đặt sai tên repo/file | 4 | 4 | 3 | 5 | 5 | 3 | 5 | **29** |
+| #3 Commit nhầm repo | 3 | 4 | 2 | 3 | 5 | 3 | 5 | **25** |
 
-**Candidate được chọn:**
+Lý do một số điểm:
+
+- **Pain có bằng chứng = 3 (card #1, #2):** có bằng chứng thật nhưng mới từ một người (tôi). Card #3 được 2 vì chỉ xảy ra 1–2 lần và chưa có dấu vết cụ thể.
+- **Impact đo được = 5 (card #2):** hậu quả ghi thẳng trong rubric (trừ 5 điểm). Card #1 được 4 vì mất điểm phần log là có thật nhưng chưa biết chính xác bao nhiêu điểm.
+- **So sánh được các mức = 3 (card #2, #3):** một regex hoặc việc sắp xếp lại thư mục gần như giải quyết hết, nên không có nhiều để so sánh giữa các mức. Card #1 được 4 vì có thể so sánh rõ giữa checklist, rule cảnh báo và kiểm tra tự động.
+
+**Candidate được chọn:** #1. Khi bắt đầu làm trong repo dự án có yêu cầu nộp log quá trình làm việc, học viên muốn biết chắc log đã được ghi và gửi lên server chấm, để không mất điểm phần log mà không hề hay biết.
 
 **Vì sao chọn:**
 
+- Lỗi xảy ra âm thầm: 5 ngày (25/11–30/11/2026) không có log nào được gửi, không có thông báo lỗi nào. Đây là bottleneck cụ thể ở một bước (cài hook), không phải cảm giác chung chung.
+- Candidate này đại diện cho cả cluster B (cùng pattern với #5 lưu API key), nên giải được một pattern chứ không chỉ một sự cố.
+- Còn chỗ chưa chắc (người khác có gặp không) để kiểm chứng ở CP4. Đây là điều cần có để Define có ý nghĩa.
+
 **Vì sao loại các candidate còn lại:**
 
-**Xử lý bất đồng (nếu có):**
+- **#2 Đặt sai tên repo/file:** điểm gần bằng #1, nhưng cách giải gần như hiển nhiên (một regex hoặc đọc kỹ mẫu tên) nên ít điều để khám phá. Lỗi cũng tự lộ ra khi tôi đối chiếu, khác với #1 là lỗi âm thầm.
+- **#3 Commit nhầm repo:** bằng chứng yếu nhất (1–2 lần), chỉ ảnh hưởng đến tôi, và nguyên nhân là cách tôi tự sắp xếp thư mục. Sắp xếp lại thư mục là giải xong, không cần đi qua Problem Statement.
+- **#4, #5:** không làm Problem Card ở CP2; #5 đã được gộp vào cluster B cùng với #1.
+
+**Xử lý bất đồng (nếu có):** Không có. Nhóm 1 người nên không có bất đồng giữa các thành viên.
 
 ---
 
