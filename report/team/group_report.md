@@ -317,11 +317,11 @@ Vì sao bài toán không cần AI dự đoán hay tạo nội dung:
 | **Quy trình** | Học viên tạo API key trên Phoenix → lưu API key vào file `.env` → cài hook `pre-push` theo hướng dẫn README → làm việc, commit và push code hằng ngày → hook gửi log lên server → học viên kiểm tra kết quả gửi log. |
 | **Bottleneck** | Bước cài đặt Git hook `pre-push` sau khi clone repository. Đây là thao tác thủ công, dễ bị bỏ qua và không có cảnh báo khi chưa cài. Vì vậy, dù `git push` vẫn thành công, AI log không được gửi lên server. |
 | **Impact** | Vấn đề có thể khiến log không được gửi lên server trong nhiều ngày, làm người dùng mất thời gian tìm lỗi và ảnh hưởng đến quá trình chấm điểm. Tuy nhiên, đây mới là tác động ghi nhận từ trải nghiệm cá nhân, **chưa kiểm chứng với người dùng khác**. |
-| **Success Metric** (baseline → target, cách đo) | **Thời gian phát hiện lỗi hook chưa được cài đặt.** Baseline: có thể mất đến 5 ngày mới phát hiện lỗi. Target: phát hiện ngay trong lần kiểm tra đầu tiên sau khi clone và setup repository. Cách đo: ghi nhận thời điểm clone repo, thời điểm phát hiện hook chưa được cài và thời gian từ lúc phát sinh đến lúc phát hiện. |
-| **Boundary** | **Con người:** tự tạo API key, bảo mật thông tin cá nhân, kiểm tra cấu hình và xác nhận log đã được gửi thành công. **Công cụ:** không được tự ý tạo, đọc hoặc chia sẻ API key ra bên ngoài; không được tự động commit thông tin nhạy cảm; không được tự ý thay đổi dữ liệu hoặc cấu hình quan trọng khi chưa có sự đồng ý của người dùng. **HITL:** khi có lỗi liên quan đến API key, quyền truy cập hoặc gửi log thất bại, con người cần kiểm tra và quyết định cách xử lý. |
+| **Success Metric** (baseline → target, cách đo) | **Thời gian phát hiện lỗi hook chưa được cài đặt.** Baseline: 5 ngày (25/11–30/11/2026) mới phát hiện lỗi. Target: phát hiện ngay trong lần `git push` đầu tiên sau khi clone và setup repository. Cách đo: ghi nhận thời điểm clone repo, thời điểm phát hiện hook chưa được cài và thời gian từ lúc phát sinh đến lúc phát hiện. |
+| **Boundary** | **Con người:** tự tạo API key, bảo mật thông tin cá nhân, kiểm tra cấu hình và xác nhận log đã được gửi thành công. **Công cụ:** không được in API key ra terminal, gửi key đến bên thứ ba hoặc commit key lên repository; chỉ sử dụng key đúng mục đích xác thực; không được tự động commit thông tin nhạy cảm; không được tự ý thay đổi dữ liệu hoặc cấu hình quan trọng khi chưa có sự đồng ý của người dùng. **HITL:** khi có lỗi liên quan đến API key, quyền truy cập hoặc gửi log thất bại, con người cần kiểm tra và quyết định cách xử lý. |
 | **AI intervention point** | Không có. Mọi điều cần kiểm tra đều có đúng/sai rõ ràng (hook có hay không, key là placeholder hay không, dòng `Submitted` có xuất hiện hay không), và đầu vào nhạy cảm (API key) không nên đưa cho AI đọc (mục 6.3). |
 | **Mức chọn** | Rule |
-| **Rủi ro & người kiểm tra** | Rủi ro lo nhất: API key bị lộ, hoặc log không được gửi lên server nhưng người dùng lại tưởng đã gửi thành công. Người kiểm tra: học viên trực tiếp sử dụng repository. Học viên xác nhận cấu hình, kiểm tra thông báo sau khi push và đối chiếu trạng thái log trên server. Nếu có lỗi bất thường, nhờ người hướng dẫn hoặc người có chuyên môn kiểm tra thêm. |
+| **Rủi ro & người kiểm tra** | Rủi ro lo nhất: API key bị lộ, hoặc log không được gửi lên server nhưng người dùng lại tưởng đã gửi thành công. Người kiểm tra: học viên trực tiếp sử dụng repository. Học viên xác nhận cấu hình, kiểm tra dòng `[ai-log] Submitted N entries` khi push (học viên không xem được dashboard Phoenix). Nếu có lỗi bất thường, nhờ người hướng dẫn hoặc người có chuyên môn kiểm tra thêm. |
 
 **Thay đổi so với v0 và lý do:**
 
@@ -333,14 +333,14 @@ Vì sao bài toán không cần AI dự đoán hay tạo nội dung:
 | Impact | "Có thể mất dữ liệu log phục vụ chấm điểm…" | Giữ tác động đã quan sát, thêm ghi chú "chưa kiểm chứng với người dùng khác" | Tác động mới ghi nhận từ trải nghiệm cá nhân (phản biện #3) |
 | AI intervention point, Mức chọn, Rủi ro & người kiểm tra | Chưa có | Không có AI; Rule; rủi ro lộ key hoặc tưởng đã gửi log | Trường mới của v1 theo CP6 |
 
-**Phản biện v1 từ Claude Code** (chỉ ra lỗ hổng, không viết lại):
+**Phản biện v1 từ Claude Code** (chỉ ra lỗ hổng, không viết lại) và cách nhóm xử lý:
 
-| # | Lỗ hổng | Đồng ý? |
-|---:|---|---|
-| 1 | Boundary ghi công cụ "không được… **đọc** API key", nhưng hook bắt buộc phải đọc key trong `.env` để gửi log. Ý định có lẽ là "không được in ra hoặc gửi key đi nơi khác ngoài server chấm" | |
-| 2 | Baseline ghi "**có thể** mất đến 5 ngày", trong khi 5 ngày là số đã xảy ra thật (25/11–30/11). Chữ "có thể" làm yếu bằng chứng duy nhất đang có | |
-| 3 | Target "phát hiện ngay trong **lần kiểm tra** đầu tiên sau khi… setup" ngầm giả định đã có một bước kiểm tra (tức giải pháp). Mốc trung lập hơn là "lần `git push` đầu tiên" | |
-| 4 | Người kiểm tra "đối chiếu trạng thái log trên server": chưa rõ học viên có xem được log trên dashboard Phoenix hay không. Nếu không, bước kiểm tra này không thực hiện được | |
+| # | Lỗ hổng | Đồng ý? | Đã sửa |
+|---:|---|---|---|
+| 1 | Boundary ghi công cụ "không được… **đọc** API key", nhưng hook bắt buộc phải đọc key trong `.env` để gửi log | Đồng ý | Đổi thành: không in key ra terminal, không gửi đến bên thứ ba, không commit; chỉ dùng key để xác thực |
+| 2 | Baseline ghi "**có thể** mất đến 5 ngày", trong khi 5 ngày là số đã xảy ra thật. Chữ "có thể" làm yếu bằng chứng duy nhất đang có | Đồng ý | Ghi 5 ngày (25/11–30/11/2026) |
+| 3 | Target "phát hiện ngay trong **lần kiểm tra** đầu tiên" ngầm giả định đã có một bước kiểm tra (tức giải pháp) | Đồng ý | Đổi thành "lần `git push` đầu tiên" |
+| 4 | Người kiểm tra "đối chiếu trạng thái log trên server": chưa rõ học viên có xem được log trên dashboard Phoenix hay không | Đồng ý: học viên không xem được dashboard | Người kiểm tra chỉ dựa vào dòng `[ai-log] Submitted N entries` khi push |
 
 **Tiêu chí đánh giá đầu ra của AI (3–5 tiêu chí):**
 
