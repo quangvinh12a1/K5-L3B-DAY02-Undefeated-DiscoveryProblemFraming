@@ -41,84 +41,104 @@ Lăng kính: **Lặp lại** · **Tốn thời gian** · **Cần đọc, tổng 
 
 | Rank | Problem | Vì sao chọn | Điều còn chưa chắc |
 |---:|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Không biết log làm việc đã được gửi lên server chấm chưa (dòng 2 CP1) | Quy trình vẽ được rõ từng bước. Bottleneck là một bước cụ thể: không có tín hiệu nào báo hook chưa cài. Hậu quả đo được: 5 ngày, 0 log được gửi | Mới có bằng chứng từ chính tôi. Chưa biết bạn khác có quên cài hook không |
+| 2 | Đặt sai tên repo và tên file khi nộp lab (dòng 1 CP1) | Impact rõ: trừ 5 điểm mỗi lab. Lặp lại ở mọi lab. Quy tắc đặt tên viết sẵn nên dễ so sánh No AI / Rule | Có thể chỉ là lỗi đọc vội của riêng tôi |
+| 3 | Sửa hoặc commit nhầm sang repo khác khi có nhiều thư mục lab (dòng 5 CP1) | Đã xảy ra 1–2 lần. Nguyên nhân nằm ở cách sắp xếp thư mục, vẽ được quy trình | Thời gian mất cho mỗi lần chưa đo chính xác |
+
+Dòng 3 (đọc nhiều file hướng dẫn) và dòng 4 (lưu API key) không vào top 3 vì trùng nguyên nhân với card #2 và card #1.
 
 ### Problem Card #1
 
 | Trường | Nội dung |
 |---|---|
-| Job Story | Khi …, tôi muốn …, để … |
-| Actor | |
-| Thời điểm / bối cảnh | |
-| Quy trình hiện tại (3–7 bước) | |
-| Bottleneck (bước nào, mất bao nhiêu phút) | |
-| Impact (nếu không giải thì sao) | |
-| Success metric (baseline → target) | |
-| Phương án không dùng AI | |
-| Giả thuyết về AI (nếu có) | |
-| Cảm nhận nhanh | No AI / Rule / Workflow / Agent / Chưa biết |
+| Job Story | Khi bắt đầu làm trong repo dự án có yêu cầu nộp log quá trình làm việc, tôi muốn biết chắc log đã được ghi và gửi lên server chấm, để không mất điểm phần log mà không hề hay biết |
+| Actor | Học viên AI20K làm repo dự án có hook ghi log (trường hợp của tôi: repo P-155) |
+| Thời điểm / bối cảnh | Sau khi clone repo dự án mới, trước lần `git push` đầu tiên |
+| Quy trình hiện tại (3–7 bước) | 1. Tạo API key trên Phoenix · 2. Dán key vào `.env` · 3. Cài hook `pre-push` theo README (bước này bị bỏ qua mà không ai biết) · 4. Làm việc với công cụ AI và push code · 5. Tự kiểm tra: mở `.ai-log`, đọc `submit_log.py`, tìm ra hook chưa được cài |
+| Bottleneck (bước nào, mất bao nhiêu phút) | Bước 3: cài hook là bước thủ công, không có cảnh báo khi bị bỏ qua. Hậu quả chỉ lộ ra ở bước 5, mất khoảng 10 phút để tìm nguyên nhân, và lúc đó đã trễ 5 ngày |
+| Impact (nếu không giải thì sao) | Từ 25/11 đến 30/11/2026 không có log nào được gửi lên. Nếu không tự kiểm tra thì mất điểm phần AI log (deliverable #4 của Demo Day) |
+| Success metric (baseline → target) | Số ngày repo không gửi được log mà tôi không biết: 5 ngày → 0 ngày (biết ngay ở lần push đầu tiên). Đo bằng ngày đầu tiên dòng `[ai-log] Submitted N entries` xuất hiện khi push |
+| Phương án không dùng AI | Script setup tự cài hook. Hook in cảnh báo khi `.env` thiếu key. Checklist "đã thấy dòng Submitted khi push chưa" |
+| Giả thuyết về AI (nếu có) | Không cần AI. Vấn đề là thiếu một bước kiểm tra, không phải thiếu khả năng đọc hiểu |
+| Cảm nhận nhanh | Rule |
 
 Quy trình nháp hiện tại:
 
 ```text
+HIỆN TẠI — khoảng 15 phút, nhưng trễ 5 ngày mới phát hiện
 
+[1 Tạo key trên Phoenix: 3'] → [2 Dán key vào .env: 2']
+→ [3 Cài hook pre-push: 0' — bị bỏ qua] ← BOTTLENECK
+→ [4 Làm việc + git push: không gửi log, không báo lỗi]
+→ [5 Tự kiểm tra .ai-log, đọc script, tìm nguyên nhân: 10']
 ```
 
 ### Problem Card #2
 
 | Trường | Nội dung |
 |---|---|
-| Job Story | Khi …, tôi muốn …, để … |
-| Actor | |
-| Thời điểm / bối cảnh | |
-| Quy trình hiện tại (3–7 bước) | |
-| Bottleneck (bước nào, mất bao nhiêu phút) | |
-| Impact (nếu không giải thì sao) | |
-| Success metric (baseline → target) | |
-| Phương án không dùng AI | |
-| Giả thuyết về AI (nếu có) | |
-| Cảm nhận nhanh | No AI / Rule / Workflow / Agent / Chưa biết |
+| Job Story | Khi chuẩn bị nộp bài lab lên LMS, tôi muốn chắc chắn tên repo và tên file báo cáo đúng quy định, để không bị trừ 5 điểm vì sai tên |
+| Actor | Học viên AI20K nộp lab qua repo GitHub (tôi, lớp L3B) |
+| Thời điểm / bối cảnh | Lúc fork hoặc đổi tên repo và tạo file báo cáo, thường ở đầu buổi lab hoặc ngay trước deadline |
+| Quy trình hiện tại (3–7 bước) | 1. Đọc SUBMISSION.md tìm mẫu tên · 2. Đặt tên repo và tên file · 3. Tự đối chiếu tên với mẫu từng phần (hoa/thường, tên nhóm hay họ tên) · 4. Đổi tên lại trên GitHub và cập nhật remote |
+| Bottleneck (bước nào, mất bao nhiêu phút) | Bước 3: đối chiếu bằng mắt, khoảng 3 phút mỗi lần, nhưng bỏ sót lỗi nhỏ (`Day02` thay vì `DAY02`, họ tên thay vì tên nhóm). Ở Day 02 tôi đã sai 2 lần |
+| Impact (nếu không giải thì sao) | Trừ 5 điểm mỗi lab đặt sai tên repo hoặc tên file |
+| Success metric (baseline → target) | Số lần đặt sai tên trước khi đúng: 2 lần → 0 lần ở 3 lab tiếp theo. Đo bằng số lần phải đổi tên repo hoặc file |
+| Phương án không dùng AI | Một đoạn kiểm tra bằng regex (script hoặc GitHub Action) so tên repo và tên file với mẫu, báo lỗi ngay |
+| Giả thuyết về AI (nếu có) | Không cần AI. Mẫu tên là quy tắc cố định, regex kiểm tra được hoàn toàn |
+| Cảm nhận nhanh | Rule |
 
 Quy trình nháp hiện tại:
 
 ```text
+HIỆN TẠI — dưới 10 phút mỗi lần, đã lặp 2 lần ở Day 02
 
+[1 Đọc SUBMISSION.md: 3'] → [2 Đặt tên repo/file: 1']
+→ [3 Đối chiếu tên bằng mắt: 3'] ← BOTTLENECK (sót lỗi hoa/thường, tên nhóm)
+→ [4 Đổi tên trên GitHub + cập nhật remote: 2']
 ```
 
 ### Problem Card #3
 
 | Trường | Nội dung |
 |---|---|
-| Job Story | Khi …, tôi muốn …, để … |
-| Actor | |
-| Thời điểm / bối cảnh | |
-| Quy trình hiện tại (3–7 bước) | |
-| Bottleneck (bước nào, mất bao nhiêu phút) | |
-| Impact (nếu không giải thì sao) | |
-| Success metric (baseline → target) | |
-| Phương án không dùng AI | |
-| Giả thuyết về AI (nếu có) | |
-| Cảm nhận nhanh | No AI / Rule / Workflow / Agent / Chưa biết |
+| Job Story | Khi mỗi ngày có thêm một lab mới, tôi muốn mở nhanh đúng thư mục repo của lab đang làm, để không sửa nhầm hay commit nhầm sang repo khác |
+| Actor | Tôi, học viên làm nhiều lab trên cùng một máy |
+| Thời điểm / bối cảnh | Đầu mỗi buổi lab, khi mở terminal hoặc IDE ở `C:\aithucchien_2` |
+| Quy trình hiện tại (3–7 bước) | 1. Mở terminal ở `C:\aithucchien_2` · 2. Tìm thư mục lab giữa ít nhất 6 thư mục đặt tên không thống nhất · 3. Sửa file · 4. `git commit` mà không kiểm tra đang đứng ở repo nào · 5. Phát hiện commit nhầm, gỡ commit và làm lại ở repo đúng |
+| Bottleneck (bước nào, mất bao nhiêu phút) | Bước 4: commit không kiểm tra repo (0 phút, nhưng gây lỗi). Vì các thư mục lab nằm lồng trong một repo git cha, chỉ cần đứng sai thư mục là commit vào repo cha. Bước 5 mất khoảng 10 phút mỗi lần để sửa |
+| Impact (nếu không giải thì sao) | Đã commit nhầm 1–2 lần. Rủi ro đẩy bài lab hoặc file `.env` sang sai repo |
+| Success metric (baseline → target) | Số lần commit nhầm repo: 1–2 lần → 0 lần trong 2 tuần tới. Đo bằng `git log` của repo cha |
+| Phương án không dùng AI | Chuyển mỗi lab ra thư mục riêng ngoài repo cha (hoặc thêm vào `.gitignore` của repo cha). Đặt tên thống nhất `K5-DayXX-...`. Cho prompt terminal hiện tên repo đang đứng |
+| Giả thuyết về AI (nếu có) | Không cần AI. Đây là vấn đề sắp xếp thư mục |
+| Cảm nhận nhanh | No AI |
 
 Quy trình nháp hiện tại:
 
 ```text
+HIỆN TẠI — mất khoảng 13 phút mỗi lần commit nhầm (1–2 lần đến nay)
 
+[1 Mở terminal ở C:\aithucchien_2: 1'] → [2 Tìm thư mục lab: 2']
+→ [3 Sửa file] → [4 git commit, không kiểm tra repo: 0'] ← BOTTLENECK
+→ [5 Phát hiện nhầm, gỡ commit, làm lại ở repo đúng: 10']
 ```
 
 ### Card muốn pitch nhất
 
-- Card số:
-- Vì sao:
-- Câu hỏi muốn nhóm phản biện:
+- Card số: 1
+- Vì sao: Hậu quả lớn nhất (mất điểm cả phần log mà không biết) và lỗi xảy ra âm thầm: không có thông báo lỗi nào trong suốt 5 ngày.
+- Câu hỏi muốn nhóm phản biện: Đây có thật là vấn đề của nhiều học viên, hay chỉ do tôi bỏ sót một bước trong README?
 
 ### AI đã phản biện card thế nào
 
+Tôi dùng prompt "PM hoài nghi" trong worksheet với Claude Code cho cả 3 card.
+
 | Điểm yếu AI chỉ ra | Đồng ý? | Đã sửa gì |
 |---|---|---|
-| | | |
+| Card #1: actor mới chỉ có 1 người (tôi), chưa có bằng chứng người khác cũng quên cài hook | Đồng ý một phần: lỗi có thật với tôi, nhưng chưa biết có phổ biến không | Ghi vào cột "Điều còn chưa chắc" và đưa thành câu hỏi phản biện khi pitch |
+| Card #2: metric "thời gian đối chiếu" không phản ánh hậu quả thật (trừ 5 điểm) | Đồng ý | Đổi metric chính thành số lần đặt sai tên trước khi đúng |
+| Card #3: bottleneck "tìm thư mục" quá chung chung, chỗ gây lỗi thật là bước commit không kiểm tra repo | Đồng ý | Chuyển bottleneck sang bước 4 (commit) |
+| Cả 3 card: một rule hoặc checklist có lẽ đã đủ, đừng nhảy sang AI | Đồng ý | Đặt cảm nhận nhanh là Rule / No AI, ghi rõ "không cần AI" ở mục giả thuyết |
 
 ---
 
