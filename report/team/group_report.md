@@ -362,24 +362,27 @@ Nhóm chọn Rule, nên tiêu chí viết cho **giải pháp không dùng AI** (
 
 | Rủi ro | Câu hỏi | Mức độ rủi ro (Thấp = an toàn / TB / Cao = nguy hiểm) | Lý do / bằng chứng |
 |---|---|---|---|
-| **Value** | Người dùng có thật sự cần và sẽ dùng không? | | |
-| **Usability** | Người dùng có dùng được, có hiểu và sửa được đầu ra của AI không? | | |
-| **Feasibility** | Có đủ dữ liệu, công cụ, kỹ năng để làm không? | | |
-| **Viability** | Có hợp chi phí, pháp lý, quy định tổ chức không? Ai vận hành? | | |
+| **Value** | Người dùng có thật sự cần và sẽ dùng không? | **Cao** | Giả định #1 (người khác cũng gặp) mới có bằng chứng 1/5: chỉ từ trải nghiệm của tôi, survey CP4 chưa thu được câu trả lời. Giả định #2 (mất log thì mất điểm) mới đúng một phần: README ghi cài hook là "bắt buộc", nhưng chưa rõ bị trừ bao nhiêu điểm |
+| **Usability** | Người dùng có dùng được, có hiểu và sửa được đầu ra không? | **TB** | Đầu ra chỉ là OK/FAIL và dòng `Submitted N entries`, dễ hiểu. Nhưng giả định #4 (học viên đọc FAIL và sửa ngay) và #5 (dòng `Submitted` đủ nổi bật) mới có bằng chứng 1–2/5. Học viên không xem được dashboard Phoenix nên dòng `Submitted` là tín hiệu duy nhất |
+| **Feasibility** | Có đủ dữ liệu, công cụ, kỹ năng để làm không? | **Thấp** | Giả định #3 có bằng chứng 4/5: hook là một file cố định, placeholder trong `.env.example` cố định, `submit_log.py` đã in dòng kết quả. P-155 đã có sẵn `scripts/setup_hooks.ps1`. Chỉ cần rule, không cần dữ liệu hay mô hình AI |
+| **Viability** | Có hợp chi phí, pháp lý, quy định tổ chức không? Ai vận hành? | **TB** | Chi phí gần bằng 0 (không gọi API), key không rời máy học viên. Nhưng giả định #6 (ban tổ chức nhận thay đổi vào repo template) chưa kiểm chứng. Nếu không được nhận, mỗi học viên phải tự giữ script, không ai vận hành chung |
 
 ### 8.2. Kết luận
 
-**Quyết định:** Go / Not Yet / No-Go
+**Quyết định:** **Not Yet**
 
-**Lý do:**
+**Lý do:** Giải pháp Rule làm được (Feasibility thấp) và rẻ, nhưng rủi ro Value đang Cao: chưa có bằng chứng nào ngoài trải nghiệm của chính tôi rằng học viên khác cũng bỏ sót hook hay không biết log đã gửi chưa. Làm script lúc này có nguy cơ giải một vấn đề chỉ của một người.
 
-**Nếu Go — pilot nhỏ nhất:**
+**Nếu Go — pilot nhỏ nhất:** Không áp dụng ở thời điểm này. Khi đủ bằng chứng để Go, pilot nhỏ nhất là thêm 2 kiểm tra (có hook, key không phải placeholder) vào `scripts/setup_hooks.ps1` trên repo P-155 của chính tôi, chạy thử 4 trường hợp (có/không hook × key hợp lệ/placeholder).
 
 **Nếu Not Yet — cần kiểm chứng gì trước:**
 
-**Nếu No-Go — nên làm gì thay AI:**
+1. Giả định #1: gửi survey CP4 (`report/assets/cp4-survey-questions.md`), thu ít nhất 5 câu trả lời từ học viên đã làm repo có hook. Đọc Q3, Q5, Q6 theo bảng "Cách đọc kết quả".
+2. Giả định #2: hỏi coach thiếu AI log thì bị trừ bao nhiêu điểm.
 
-**Ngưỡng dừng** (nếu sau … mà … thì quay về …):
+**Nếu No-Go — nên làm gì thay AI:** Không áp dụng (bài đã chọn Rule, không dùng AI). Nếu kết quả kiểm chứng phản bác giả định #1, quay về No AI: một dòng checklist cá nhân "push lần đầu phải thấy dòng `Submitted`".
+
+**Ngưỡng dừng:** Nếu sau 1 tuần (đến 07/12/2026) survey có ít nhất 5 câu trả lời mà dưới 2 người chọn "3 ngày trở lên" / "vẫn chưa chắc" ở Q5 hoặc kể được một lần log không được gửi ở Q6, thì dừng hướng Rule và quay về checklist cá nhân (No AI). Nếu sau 1 tuần chưa đủ 5 câu trả lời, giữ Not Yet và thu hẹp actor thành "chính tôi".
 
 ---
 
