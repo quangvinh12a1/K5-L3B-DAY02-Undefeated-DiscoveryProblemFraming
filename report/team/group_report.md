@@ -262,7 +262,7 @@ Do dự án được thực hiện một mình nên chưa có phản biện tr�
 | 2 | Boundary nhắc tới "script" và OK/FAIL, tức là giải pháp đã lọt vào Problem Statement v0 (worksheet: "Problem Statement không chứa giải pháp") | Đồng ý | Boundary chỉ còn phân chia con người / công cụ / HITL |
 | 3 | Impact "có thể mất dữ liệu log phục vụ chấm điểm" chưa được kiểm chứng (giả định #2 trong assumption map) | Đồng ý | Thêm ghi chú "chưa kiểm chứng với người dùng khác" |
 | 4 | Actor ghi là "học viên AI20K" nói chung, nhưng bằng chứng hiện chỉ đến từ 1 người (giả định #1 chưa kiểm chứng) | Đồng ý | Thu hẹp actor thành học viên clone repo nhưng chưa setup |
-| 5 | Phần tự phản biện ở trên đã nói tới việc chọn Rule và không chọn Agent. Đây là nội dung của CP6 (mục 6), không phải phản biện Problem Statement v0 | | |
+| 5 | Phần tự phản biện ở trên đã nói tới việc chọn Rule và không chọn Agent. Đây là nội dung của CP6 (mục 6), không phải phản biện Problem Statement v0 | Đồng ý | Phần chọn mức can thiệp chuyển sang mục 6; v1 không bàn lại |
 
 ---
 
