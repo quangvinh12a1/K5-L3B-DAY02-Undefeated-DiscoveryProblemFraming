@@ -139,41 +139,76 @@ Tổng hợp:
 
 ## 4. Quy trình trước/sau (CP5)
 
+> Quy trình hiện tại dựa trên trải nghiệm thật của tôi với repo P-155 (25/11–30/11/2026). CP4 (survey) chưa có kết quả; nếu survey cho thấy người khác làm khác, tôi sẽ cập nhật quy trình này.
+
 ### 4.1. Quy trình hiện tại
 
 Sơ đồ (ASCII, Mermaid hoặc link ảnh trong `report/assets/`):
 
-```text
-
+```mermaid
+flowchart LR
+  A["1. Tạo API key trên Phoenix<br/>3 phút"] --> B["2. Dán key vào .env<br/>2 phút"]
+  B --> C["3. Cài hook pre-push theo README<br/>0 phút: bị bỏ qua<br/>⚠ BOTTLENECK"]
+  C --> D["4. Làm việc + git push hằng ngày<br/>log không được gửi, không báo lỗi"]
+  D --> E["5. Tự kiểm tra .ai-log, đọc script<br/>10 phút, sau 5 ngày"]
+  style C fill:#fde2e2,stroke:#c0392b
 ```
 
 | Bước | Actor | Input | Output | Thời gian / tần suất | Ghi chú |
 |---:|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Học viên | Trang API keys trên Phoenix | API key (chỉ hiện 1 lần) | 3 phút, 1 lần/repo | Mất key thì phải thu hồi và tạo lại |
+| 2 | Học viên | API key | `.env` có `AI_LOG_API_KEY` | 2 phút, 1 lần/repo | `.env` nằm trong `.gitignore`, không commit |
+| 3 | Học viên (theo README) | Hướng dẫn trong README | Hook `pre-push` trong `.git/hooks/` | 0 phút: bước bị bỏ qua | **Bottleneck.** Không có gì nhắc hay cảnh báo khi thiếu hook |
+| 4 | Học viên + công cụ AI + git | Prompt, code | Commit và push; `.ai-log` không được gửi | Hằng ngày, 5 ngày liền | Lỗi âm thầm: `git push` vẫn thành công |
+| 5 | Học viên | Thư mục `.ai-log`, `scripts/submit_log.py` | Tìm ra nguyên nhân, cài hook | 10 phút, sau 5 ngày | Chỉ phát hiện vì tự chủ động kiểm tra |
 
-**Bottleneck chính:**
+**Bottleneck chính:** Bước 3. Cài hook là bước thủ công, chạy một lần, và không có tín hiệu nào báo khi bị bỏ qua. Vì vậy lỗi chỉ lộ ra ở bước 5, sau 5 ngày không có log nào được gửi lên server chấm.
 
 ### 4.2. Quy trình tương lai
 
 Ghi rõ bước nào **Rule**, bước nào **AI**, bước nào **con người**, **boundary** ở đâu, **phương án quay về** khi AI sai.
 
-```text
+```mermaid
+flowchart LR
+  A["1. Chạy script setup<br/>tự cài hook + tạo .ai-log<br/>1 phút · RULE"] --> B["2. Tạo key + dán vào .env<br/>5 phút · CON NGƯỜI"]
+  B --> C["3. Script kiểm tra setup<br/>hook có chưa, key có phải placeholder không<br/>1 phút · RULE"]
+  C --> D{"4. Học viên đọc kết quả<br/>OK / FAIL<br/>1 phút · CON NGƯỜI"}
+  D -- FAIL --> B
+  D -- OK --> E["5. Làm việc + git push<br/>hook in 'Submitted N entries'<br/>· RULE"]
+  E --> F["6. Xác nhận dòng Submitted<br/>ở lần push đầu<br/>1 phút · CON NGƯỜI"]
+```
 
+```text
+TƯƠNG LAI — khoảng 9 phút, biết ngay ở lần push đầu tiên
+
+[1 Script setup tự cài hook: 1']           ← RULE
+→ [2 Tạo key + dán .env: 5']               ← CON NGƯỜI
+→ [3 Script kiểm tra setup: 1']            ← RULE
+→ [4 Đọc kết quả OK/FAIL: 1']              ← CON NGƯỜI (FAIL thì quay lại bước 2)
+→ [5 Làm việc + git push]                  ← RULE (hook in "Submitted N entries")
+→ [6 Xác nhận dòng Submitted lần đầu: 1']  ← CON NGƯỜI
+
+Không có bước nào dùng AI: thiếu hook hay key sai đều kiểm tra được bằng rule.
+
+Boundary:
+- Script KHÔNG được tự tạo key hay tự ghi key vào .env. Key do học viên tự lấy và tự dán.
+- Script KHÔNG được in giá trị key ra terminal, và KHÔNG được commit .env.
+- Script chỉ báo OK/FAIL. Học viên là người xác nhận ở bước 4 và bước 6.
+
+Phương án quay về: script kiểm tra lỗi hoặc không chạy được
+→ quay về checklist thủ công: kiểm tra .git/hooks/pre-push có tồn tại,
+  chạy tay "python scripts/submit_log.py" và đọc dòng kết quả.
 ```
 
 ### 4.3. Before / after
 
 | Chỉ số | Trước | Sau (kỳ vọng) | Ghi chú |
 |---|---:|---:|---|
-| Số bước | | | |
-| Tổng thời gian | | | |
-| Số bước thủ công | | | |
-| Bottleneck chính | | | |
-| Rủi ro mới phát sinh | | | |
+| Số bước | 5 | 6 | Thêm 2 bước kiểm tra (3, 6), nhưng bỏ bước tự dò lỗi (bước 5 cũ) |
+| Tổng thời gian | ~15 phút + trễ 5 ngày mới biết | ~9 phút, biết ngay lần push đầu | Thời gian "sau" là ước lượng, cần đo lại khi dùng thật |
+| Số bước thủ công | 5 | 3 (bước 2, 4, 6) | Cài hook và kiểm tra setup chuyển sang rule |
+| Bottleneck chính | Cài hook thủ công, bỏ qua không có cảnh báo | Tạo key trên Phoenix (vẫn thủ công, nhưng có kiểm tra ngay sau) | |
+| Rủi ro mới phát sinh | — | Script báo OK sai; script vô tình in lộ key; học viên quen bấm qua mà không đọc kết quả OK/FAIL | Giảm bằng boundary ở 4.2 và bước xác nhận 6 |
 
 ---
 
