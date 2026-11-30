@@ -131,9 +131,13 @@ Tổng hợp:
 
 | Công cụ / case / pattern | Link | Giải bước nào trong quy trình? | Điểm mạnh | Khoảng trống / rủi ro | Bài học cho nhóm |
 |---|---|---|---|---|---|
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Git: hook phía client không đi theo khi clone (tài liệu Pro Git 8.3 và tài liệu `githooks`) | https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks · https://git-scm.com/docs/githooks | Không giải bước nào. Giải thích **vì sao bước 3 (cài hook) là bottleneck**: Pro Git ghi rõ "client-side hooks are **not** copied when you clone a repository" | Nguồn chính thức. Cho biết có `core.hooksPath` để đổi thư mục hook sang một thư mục nằm trong repo | Đổi `core.hooksPath` cũng là một lệnh `git config` mà mỗi người phải tự chạy sau khi clone | Bottleneck không phải lỗi riêng của tôi mà do cách git thiết kế: mọi repo dựa vào hook phía client đều cần một bước cài thủ công sau khi clone |
+| pre-commit (framework quản lý git hook) | https://pre-commit.com/ | Bước 3 (cài hook) bằng lệnh `pre-commit install`. Có thêm cách tự động: `git config --global init.templateDir` + `pre-commit init-templatedir`, khi đó repo nào clone về cũng có sẵn hook | Trang chủ ghi rõ: mỗi lần clone, chạy `pre-commit install` "should always be the first thing you do". Lệnh in ra dòng xác nhận hook đã được cài | Vẫn phải nhớ chạy một lệnh sau mỗi lần clone (đúng lỗi tôi gặp). Cách tự động cần cấu hình toàn máy một lần trước đó | Ngay cả công cụ phổ biến cũng không loại bỏ được bước thủ công. Cách giảm rủi ro thực tế là **in xác nhận rõ ràng** khi cài xong, tức là thêm tín hiệu ở bước 4–5 |
+| Husky (công cụ git hook cho dự án JavaScript) | https://typicode.github.io/husky/get-started.html | Bước 3 (cài hook): `npx husky init` tạo script trong thư mục `.husky/` và cập nhật script `prepare` trong `package.json`, gắn việc cài hook vào bước cài dependency | Gắn cài hook vào một bước dev vốn đã phải làm (cài package), nên khó quên hơn. Có thể tắt bằng `HUSKY=0` | Chỉ dùng cho dự án có Node/npm. Repo P-155 là Python, không dùng được trực tiếp. Có thể bị tắt (`HUSKY=0`) mà người dùng không biết | Pattern đáng học: **gắn bước cài hook vào một bước setup bắt buộc khác** (với P-155 là chạy script setup hoặc cài môi trường Python), thay vì để thành một bước riêng dễ bỏ qua |
+
+Ghi chú: các link trên được Claude Code mở và trích dẫn ngày 30/11/2026. Tôi đã tự mở lại từng link để kiểm tra.
+
+**Kết luận từ research:** chưa có công cụ nào loại bỏ hoàn toàn bước cài hook thủ công sau khi clone. Các công cụ phổ biến xử lý theo 2 cách: gắn việc cài hook vào một bước setup bắt buộc (Husky), hoặc in xác nhận rõ ràng khi cài xong (pre-commit). Cả hai cách đều ở mức **Rule**, không cần AI. Điều này củng cố cảm nhận "Rule" ở CP2.
 
 ---
 
